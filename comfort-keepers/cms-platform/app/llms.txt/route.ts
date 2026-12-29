@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { resolveTenant } from "@/lib/tenant/resolve-tenant";
+import { WP_GRAPHQL_ENDPOINT } from "@/lib/wp/client";
 
 export const dynamic = "force-dynamic";
-
-const WP_ENDPOINT = process.env.WP_GRAPHQL_ENDPOINT;
 
 /**
  * /llms.txt proxies to the WordPress plugin that generates the per-brand
@@ -30,7 +29,7 @@ export async function GET() {
   const proto = hdrs.get("x-forwarded-proto") || "https";
   const siteUrl = `${proto}://${host.split(":")[0]}`;
 
-  const wpBase = WP_ENDPOINT?.replace(/\/graphql\/?$/, "");
+  const wpBase = WP_GRAPHQL_ENDPOINT?.replace(/\/graphql\/?$/, "");
   const body = wpBase
     ? await tryFetchFromWp(wpBase, tenant.brand.domain, siteUrl)
     : null;

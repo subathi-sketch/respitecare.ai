@@ -1,4 +1,5 @@
-const WP_GRAPHQL_ENDPOINT = process.env.WP_GRAPHQL_ENDPOINT;
+export const WP_GRAPHQL_ENDPOINT = process.env.WP_GRAPHQL_ENDPOINT?.trim() ||
+  (process.env.VERCEL === "1" ? "https://www.blog.aimarketingtechnology.com/graphql" : undefined);
 
 type GraphQLResponse<T> = {
   data?: T;

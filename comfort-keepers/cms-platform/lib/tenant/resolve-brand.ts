@@ -85,6 +85,14 @@ export type Brand = {
 
 function cleanHost(host: string): string {
   const stripped = host.replace(/^www\./, "").split(":")[0].toLowerCase();
+  if (process.env.VERCEL === "1" && [
+    "respitecare-ai.vercel.app",
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ].includes(stripped)) {
+    return "respitecare.ai";
+  }
   if (process.env.NODE_ENV === "development") {
     return applyDevHostSwap(stripped);
   }
