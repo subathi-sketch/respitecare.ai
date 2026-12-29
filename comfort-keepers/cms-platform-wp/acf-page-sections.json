@@ -1,0 +1,208 @@
+[
+  {
+    "key": "group_page_sections",
+    "title": "Page Sections",
+    "fields": [
+      { "key": "field_p_brand", "label": "Brand", "name": "brand", "type": "post_object", "post_type": ["brand"], "return_format": "object", "allow_null": 0, "multiple": 0, "required": 1, "show_in_graphql": 1, "graphql_field_name": "brand" },
+      { "key": "field_p_path", "label": "Path", "name": "path", "type": "text", "instructions": "URL path within the brand. Use 'home' for the homepage. Use slashes for nested paths, e.g. 'about/team'.", "default_value": "home", "required": 1, "show_in_graphql": 1, "graphql_field_name": "path" },
+
+      { "key": "field_p_tab_seo", "label": "SEO", "name": "", "type": "tab" },
+      { "key": "field_p_meta_title", "label": "Meta Title", "name": "meta_title", "type": "text", "show_in_graphql": 1, "graphql_field_name": "metaTitle" },
+      { "key": "field_p_meta_description", "label": "Meta Description", "name": "meta_description", "type": "textarea", "rows": 3, "show_in_graphql": 1, "graphql_field_name": "metaDescription" },
+      { "key": "field_p_canonical", "label": "Canonical URL", "name": "canonical_url", "type": "url", "show_in_graphql": 1, "graphql_field_name": "canonicalUrl" },
+      { "key": "field_p_robots", "label": "Robots", "name": "robots", "type": "text", "default_value": "index,follow", "show_in_graphql": 1, "graphql_field_name": "robots" },
+      { "key": "field_p_og_image", "label": "OG Image (override)", "name": "og_image", "type": "image", "return_format": "array", "show_in_graphql": 1, "graphql_field_name": "ogImage" },
+
+      { "key": "field_p_tab_sections", "label": "Sections", "name": "", "type": "tab" },
+      {
+        "key": "field_p_sections",
+        "label": "Sections",
+        "name": "sections",
+        "type": "flexible_content",
+        "instructions": "Order matters. Add and arrange typed sections to compose this page.",
+        "button_label": "Add section",
+        "min": 0,
+        "max": 0,
+        "show_in_graphql": 1,
+        "graphql_field_name": "sections",
+        "layouts": {
+          "layout_hero": {
+            "key": "layout_hero",
+            "name": "hero",
+            "label": "Hero",
+            "display": "block",
+            "min": "",
+            "max": "",
+            "sub_fields": [
+              { "key": "field_s_hero_title", "label": "Title", "name": "title", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "title" },
+              { "key": "field_s_hero_title_size", "label": "Title Size", "name": "title_size", "type": "select", "choices": { "display": "display", "xl": "xl", "lg": "lg" }, "default_value": "display", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "titleSize" },
+              { "key": "field_s_hero_subtitle", "label": "Subtitle", "name": "subtitle", "type": "textarea", "rows": 2, "show_in_graphql": 1, "graphql_field_name": "subtitle" },
+              { "key": "field_s_hero_description", "label": "Description", "name": "description", "type": "wysiwyg", "tabs": "visual", "media_upload": 0, "show_in_graphql": 1, "graphql_field_name": "description" },
+              { "key": "field_s_hero_image", "label": "Image", "name": "image", "type": "image", "return_format": "array", "show_in_graphql": 1, "graphql_field_name": "image" },
+              { "key": "field_s_hero_alignment", "label": "Alignment", "name": "alignment", "type": "select", "choices": { "left": "left", "center": "center" }, "default_value": "center", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "alignment" },
+              {
+                "key": "field_s_hero_primary_cta",
+                "label": "Primary CTA",
+                "name": "primary_cta",
+                "type": "group",
+                "layout": "block",
+                "show_in_graphql": 1,
+                "graphql_field_name": "primaryCta",
+                "sub_fields": [
+                  { "key": "field_s_hero_primary_cta_label", "label": "Label", "name": "label", "type": "text", "show_in_graphql": 1, "graphql_field_name": "label" },
+                  { "key": "field_s_hero_primary_cta_url", "label": "URL", "name": "url", "type": "text", "show_in_graphql": 1, "graphql_field_name": "url" },
+                  { "key": "field_s_hero_primary_cta_variant", "label": "Variant", "name": "variant", "type": "select", "choices": { "solid": "solid", "outline": "outline", "ghost": "ghost" }, "default_value": "solid", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "variant" },
+                  { "key": "field_s_hero_primary_cta_size", "label": "Size", "name": "size", "type": "select", "choices": { "sm": "sm", "md": "md", "lg": "lg" }, "default_value": "lg", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "size" }
+                ]
+              },
+              {
+                "key": "field_s_hero_secondary_cta",
+                "label": "Secondary CTA",
+                "name": "secondary_cta",
+                "type": "group",
+                "layout": "block",
+                "show_in_graphql": 1,
+                "graphql_field_name": "secondaryCta",
+                "sub_fields": [
+                  { "key": "field_s_hero_secondary_cta_label", "label": "Label", "name": "label", "type": "text", "show_in_graphql": 1, "graphql_field_name": "label" },
+                  { "key": "field_s_hero_secondary_cta_url", "label": "URL", "name": "url", "type": "text", "show_in_graphql": 1, "graphql_field_name": "url" },
+                  { "key": "field_s_hero_secondary_cta_variant", "label": "Variant", "name": "variant", "type": "select", "choices": { "solid": "solid", "outline": "outline", "ghost": "ghost" }, "default_value": "outline", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "variant" },
+                  { "key": "field_s_hero_secondary_cta_size", "label": "Size", "name": "size", "type": "select", "choices": { "sm": "sm", "md": "md", "lg": "lg" }, "default_value": "lg", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "size" }
+                ]
+              }
+            ]
+          },
+          "layout_rich_text": {
+            "key": "layout_rich_text",
+            "name": "rich_text",
+            "label": "Rich Text",
+            "display": "block",
+            "min": "",
+            "max": "",
+            "sub_fields": [
+              { "key": "field_s_rt_eyebrow", "label": "Eyebrow", "name": "eyebrow", "type": "text", "show_in_graphql": 1, "graphql_field_name": "eyebrow" },
+              { "key": "field_s_rt_title", "label": "Title", "name": "title", "type": "text", "show_in_graphql": 1, "graphql_field_name": "title" },
+              { "key": "field_s_rt_body", "label": "Body (HTML)", "name": "body", "type": "textarea", "rows": 10, "instructions": "Plain HTML/text. Renders inside a prose container.", "show_in_graphql": 1, "graphql_field_name": "body" },
+              { "key": "field_s_rt_alignment", "label": "Alignment", "name": "alignment", "type": "select", "choices": { "left": "left", "center": "center" }, "default_value": "left", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "alignment" }
+            ]
+          },
+          "layout_card_grid": {
+            "key": "layout_card_grid",
+            "name": "card_grid",
+            "label": "Card Grid",
+            "display": "block",
+            "min": "",
+            "max": "",
+            "sub_fields": [
+              { "key": "field_s_cg_title", "label": "Title", "name": "title", "type": "text", "show_in_graphql": 1, "graphql_field_name": "title" },
+              { "key": "field_s_cg_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2, "show_in_graphql": 1, "graphql_field_name": "description" },
+              { "key": "field_s_cg_columns", "label": "Columns", "name": "columns", "type": "select", "choices": { "2": "2", "3": "3", "4": "4" }, "default_value": "3", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "columns" },
+              {
+                "key": "field_s_cg_cards",
+                "label": "Cards",
+                "name": "cards",
+                "type": "repeater",
+                "min": 0,
+                "max": 0,
+                "layout": "block",
+                "button_label": "Add card",
+                "show_in_graphql": 1,
+                "graphql_field_name": "cards",
+                "sub_fields": [
+                  { "key": "field_s_cg_card_icon", "label": "Icon (lucide name)", "name": "icon", "type": "text", "instructions": "lucide-react icon name, e.g. 'heart', 'shield', 'users'", "show_in_graphql": 1, "graphql_field_name": "icon" },
+                  { "key": "field_s_cg_card_label", "label": "Label", "name": "label", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "label" },
+                  { "key": "field_s_cg_card_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2, "show_in_graphql": 1, "graphql_field_name": "description" },
+                  { "key": "field_s_cg_card_url", "label": "URL", "name": "url", "type": "text", "show_in_graphql": 1, "graphql_field_name": "url" }
+                ]
+              }
+            ]
+          },
+          "layout_support_grid": {
+            "key": "layout_support_grid",
+            "name": "support_grid",
+            "label": "Support Grid (sidebar + cards)",
+            "display": "block",
+            "min": "",
+            "max": "",
+            "sub_fields": [
+              { "key": "field_s_sg_title", "label": "Sidebar Title", "name": "title", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "title" },
+              {
+                "key": "field_s_sg_side_links",
+                "label": "Sidebar Links",
+                "name": "side_links",
+                "type": "repeater",
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Add link",
+                "show_in_graphql": 1,
+                "graphql_field_name": "sideLinks",
+                "sub_fields": [
+                  { "key": "field_s_sg_side_link_label", "label": "Label", "name": "label", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "label" },
+                  { "key": "field_s_sg_side_link_url", "label": "URL", "name": "url", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "url" }
+                ]
+              },
+              { "key": "field_s_sg_columns", "label": "Card Columns", "name": "columns", "type": "select", "choices": { "2": "2", "3": "3" }, "default_value": "3", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "columns" },
+              {
+                "key": "field_s_sg_cards",
+                "label": "Cards",
+                "name": "cards",
+                "type": "repeater",
+                "min": 0,
+                "max": 0,
+                "layout": "block",
+                "button_label": "Add card",
+                "show_in_graphql": 1,
+                "graphql_field_name": "cards",
+                "sub_fields": [
+                  { "key": "field_s_sg_card_icon", "label": "Icon (lucide name)", "name": "icon", "type": "text", "show_in_graphql": 1, "graphql_field_name": "icon" },
+                  { "key": "field_s_sg_card_label", "label": "Label", "name": "label", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "label" },
+                  { "key": "field_s_sg_card_description", "label": "Description", "name": "description", "type": "textarea", "rows": 3, "show_in_graphql": 1, "graphql_field_name": "description" },
+                  { "key": "field_s_sg_card_url", "label": "URL", "name": "url", "type": "text", "show_in_graphql": 1, "graphql_field_name": "url" }
+                ]
+              }
+            ]
+          },
+          "layout_cta_banner": {
+            "key": "layout_cta_banner",
+            "name": "cta_banner",
+            "label": "CTA Banner",
+            "display": "block",
+            "min": "",
+            "max": "",
+            "sub_fields": [
+              { "key": "field_s_cta_title", "label": "Title", "name": "title", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "title" },
+              { "key": "field_s_cta_description", "label": "Description", "name": "description", "type": "textarea", "rows": 2, "show_in_graphql": 1, "graphql_field_name": "description" },
+              { "key": "field_s_cta_emphasize", "label": "Emphasize", "name": "emphasize", "type": "true_false", "default_value": 1, "ui": 1, "instructions": "Use the brand primary surface for visual emphasis.", "show_in_graphql": 1, "graphql_field_name": "emphasize" },
+              {
+                "key": "field_s_cta_button",
+                "label": "Button",
+                "name": "button",
+                "type": "group",
+                "layout": "block",
+                "show_in_graphql": 1,
+                "graphql_field_name": "button",
+                "sub_fields": [
+                  { "key": "field_s_cta_button_label", "label": "Label", "name": "label", "type": "text", "show_in_graphql": 1, "graphql_field_name": "label" },
+                  { "key": "field_s_cta_button_url", "label": "URL", "name": "url", "type": "text", "show_in_graphql": 1, "graphql_field_name": "url" },
+                  { "key": "field_s_cta_button_variant", "label": "Variant", "name": "variant", "type": "select", "choices": { "solid": "solid", "outline": "outline", "ghost": "ghost" }, "default_value": "solid", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "variant" },
+                  { "key": "field_s_cta_button_size", "label": "Size", "name": "size", "type": "select", "choices": { "sm": "sm", "md": "md", "lg": "lg" }, "default_value": "lg", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "size" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "cms_page" }]],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "pageDetails",
+    "map_graphql_types_from_location_rules": 0
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "key": "group_menu_items",
+    "title": "Menu Items",
+    "fields": [
+      {
+        "key": "field_m_items",
+        "label": "Items",
+        "name": "items",
+        "type": "repeater",
+        "instructions": "Top-level menu items, in order.",
+        "min": 0,
+        "max": 0,
+        "layout": "table",
+        "button_label": "Add item",
+        "show_in_graphql": 1,
+        "graphql_field_name": "items",
+        "sub_fields": [
+          { "key": "field_m_item_label", "label": "Label", "name": "label", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "label" },
+          { "key": "field_m_item_url", "label": "URL", "name": "url", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "url" },
+          { "key": "field_m_item_target", "label": "Target", "name": "target", "type": "select", "choices": { "_self": "_self", "_blank": "_blank" }, "default_value": "_self", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "target" }
+        ]
+      }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "menu" }]],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "menuDetails",
+    "map_graphql_types_from_location_rules": 0
+  }
+]

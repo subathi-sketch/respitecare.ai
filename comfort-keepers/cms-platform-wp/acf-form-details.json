@@ -1,0 +1,105 @@
+[
+    {
+        "key": "group_form_details",
+        "title": "Form Details",
+        "fields": [
+            {
+                "key": "field_f_heading",
+                "label": "Heading",
+                "name": "heading",
+                "type": "text",
+                "instructions": "Shown above the form. Leave empty to use the post title.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "heading"
+            },
+            {
+                "key": "field_f_intro",
+                "label": "Intro",
+                "name": "intro",
+                "type": "textarea",
+                "rows": 4,
+                "instructions": "Optional paragraph shown between the heading and the form. Plain text.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "intro"
+            },
+            {
+                "key": "field_f_form_embed",
+                "label": "Form Embed (HTML)",
+                "name": "form_embed",
+                "type": "textarea",
+                "rows": 8,
+                "instructions": "Paste the third-party form embed script (e.g. the Vendasta custom form widget). Renders verbatim. Required — with this empty the page renders a visible TODO marker instead of a form.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "formEmbed"
+            },
+            {
+                "key": "field_f_logo",
+                "label": "Logo",
+                "name": "logo",
+                "type": "image",
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "instructions": "Shown above the heading. Leave empty to fall back to the hosting brand's logo.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "logo"
+            },
+            {
+                "key": "field_f_color_primary",
+                "label": "Primary Color",
+                "name": "color_primary",
+                "type": "color_picker",
+                "instructions": "Overrides the hosting brand's primary color on this page only. Does not restyle the embedded form itself — those colors are baked into the embed script and must be changed where the form was built.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "colorPrimary"
+            },
+            {
+                "key": "field_f_color_primary_fg",
+                "label": "Primary Foreground",
+                "name": "color_primary_fg",
+                "type": "color_picker",
+                "instructions": "Text color used on top of the primary color.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "colorPrimaryFg"
+            },
+            {
+                "key": "field_f_color_background",
+                "label": "Background Color",
+                "name": "color_background",
+                "type": "color_picker",
+                "instructions": "Page background for this form.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "colorBackground"
+            },
+            {
+                "key": "field_f_noindex",
+                "label": "Hide from search engines",
+                "name": "noindex",
+                "type": "true_false",
+                "default_value": 1,
+                "ui": 1,
+                "instructions": "On by default. Form pages are usually distributed by link and should not be indexed.",
+                "show_in_graphql": 1,
+                "graphql_field_name": "noindex"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "form"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "active": true,
+        "show_in_graphql": 1,
+        "graphql_field_name": "formDetails",
+        "map_graphql_types_from_location_rules": 0
+    }
+]

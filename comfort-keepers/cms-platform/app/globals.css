@@ -1,0 +1,272 @@
+/*
+ * Brand fonts are NOT imported here. They are CMS-driven and loaded per brand
+ * by components/seo/brand-fonts.tsx (server-side, inlined into <head>). An
+ * @import url(fonts.googleapis.com/...) at the top of this file used to add a
+ * chained, render-blocking request for three fixed families that most brands
+ * never use.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens — fall back to neutral defaults if brand vars are missing */
+  --color-primary: var(--brand-color-primary, #C2410C);
+  --color-primary-fg: var(--brand-color-primary-fg, #FFFFFF);
+  --color-accent: var(--brand-color-accent, #0EA5E9);
+  --color-background: var(--brand-color-background, #FFFFFF);
+  --color-surface: var(--brand-color-surface, #FAFAF9);
+  --color-surface-muted: var(--brand-color-surface-muted, #F5F5F4);
+  --color-text: var(--brand-color-text, #1C1917);
+  --color-text-muted: var(--brand-color-text-muted, #78716C);
+  --color-border: var(--brand-color-border, #E7E5E4);
+
+  /* Spacing scale */
+  --spacing-xs: var(--brand-space-xs, 4px);
+  --spacing-sm: var(--brand-space-sm, 8px);
+  --spacing-md: var(--brand-space-md, 16px);
+  --spacing-lg: var(--brand-space-lg, 24px);
+  --spacing-xl: var(--brand-space-xl, 40px);
+  --spacing-2xl: var(--brand-space-2xl, 64px);
+
+  /* Radii */
+  --radius-sm: var(--brand-radius-sm, 4px);
+  --radius-md: var(--brand-radius-md, 8px);
+  --radius-lg: var(--brand-radius-lg, 16px);
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Container */
+  --container-lg: var(--brand-container-lg, 1280px);
+  --container-xl: 1440px;
+
+  /* Heading sizes (px-driven) */
+  --text-display: var(--brand-h-display-size, 64px);
+  --text-h1: var(--brand-h1-size, 48px);
+  --text-h2: var(--brand-h2-size, 32px);
+  --text-h3: var(--brand-h3-size, 24px);
+  --text-h4: var(--brand-h4-size, 20px);
+
+  /* Body sizes */
+  --text-body-lg: var(--brand-body-lg, 18px);
+  --text-body-md: var(--brand-body-md, 16px);
+  --text-body-sm: var(--brand-body-sm, 14px);
+
+  /* Fonts */
+  --font-sans: var(--brand-font-body, "Lato", sans-serif);
+  --font-display: var(--brand-font-display, "Raleway", sans-serif);
+  --font-body: var(--brand-font-body, "Lato", sans-serif);
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+/* Minimal article body styling for rendered HTML from CMS body field. */
+.prose-blog {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  font-size: var(--text-body-md);
+  line-height: 1.7;
+  max-width: 42rem;
+}
+
+.prose-blog>*+* {
+  margin-top: var(--spacing-md);
+}
+
+.prose-blog h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.prose-blog h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.prose-blog a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.prose-blog ul,
+.prose-blog ol {
+  padding-left: 1.5rem;
+}
+
+.prose-blog ul {
+  list-style: disc;
+}
+
+.prose-blog ol {
+  list-style: decimal;
+}
+
+.prose-blog li+li {
+  margin-top: var(--spacing-xs);
+}
+
+.prose-blog blockquote {
+  border-left: 4px solid var(--color-primary);
+  padding-left: var(--spacing-md);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.prose-blog code {
+  background: var(--color-surface-muted);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+}
+
+/* Legal pages: privacy + terms. Spacious modern typography. */
+.legal-prose {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  /* font-size: 1.2rem; */
+  font-size: 20px !important;
+  /* Firm 16px — clean readable body text */
+  /* line-height: 1.85; */
+  line-height: 32px !important;
+}
+
+.legal-prose>*+* {
+  margin-top: var(--spacing-lg);
+}
+
+.legal-prose h2 {
+  font-family: var(--font-display);
+  font-size: 32px !important;
+  /* ~22px — matches professional legal doc style */
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--color-primary);
+  margin-top: 32px !important;
+  margin-bottom: var(--spacing-sm);
+}
+
+.legal-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  /* ~18px — sub-section heading */
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.legal-prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.company-highlight {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  padding-left: 1.75rem;
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.legal-prose ul {
+  list-style: disc;
+}
+
+.legal-prose ol {
+  list-style: decimal;
+}
+
+.legal-prose li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.legal-prose li+li {
+  margin-top: var(--spacing-xs);
+}
+
+.legal-prose strong {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Floating Animations for Mosaics */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-side {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(10px, -10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-side 10s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Responsive Typography for Tablet/Mobile Screens */
+@media (max-width: 425px) {
+  :root {
+    --text-display: 36px !important;
+    --text-h1: 30px !important;
+    --text-h2: 24px !important;
+    --text-h3: 20px !important;
+    --text-h4: 17px !important;
+
+    --text-body-lg: 16px !important;
+    --text-body-md: 14px !important;
+    --text-body-sm: 13px !important;
+  }
+}
+
+/* Hide scrollbars but keep scroll functionality for swipeable touch panels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}

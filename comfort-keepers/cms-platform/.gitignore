@@ -1,0 +1,17 @@
+node_modules
+.next/
+out/
+build/
+.env*.local
+.wp-author-token
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+generate-locations.js
+generate-respite-locations.js
+generate-locations.mjs
+test.js
+clone-homes.js
+update-text.js
+update-all-homes-with-locations.js

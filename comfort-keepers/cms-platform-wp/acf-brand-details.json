@@ -1,0 +1,127 @@
+[
+  {
+    "key": "group_brand_details",
+    "title": "Brand Details",
+    "fields": [
+      { "key": "field_b_domain", "label": "Domain", "name": "domain", "type": "text", "instructions": "Hostname used to route requests, e.g. respitecare.ai or localhost", "required": 1, "show_in_graphql": 1, "graphql_field_name": "domain" },
+      { "key": "field_b_display_name", "label": "Display Name", "name": "display_name", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "displayName" },
+      { "key": "field_b_tagline", "label": "Tagline", "name": "tagline", "type": "text", "show_in_graphql": 1, "graphql_field_name": "tagline" },
+      { "key": "field_b_logo", "label": "Logo", "name": "logo", "type": "image", "return_format": "array", "preview_size": "medium", "show_in_graphql": 1, "graphql_field_name": "logo" },
+      { "key": "field_b_logo_dark", "label": "Logo (Dark)", "name": "logo_dark", "type": "image", "return_format": "array", "preview_size": "medium", "show_in_graphql": 1, "graphql_field_name": "logoDark" },
+      { "key": "field_b_favicon", "label": "Favicon", "name": "favicon", "type": "image", "return_format": "array", "preview_size": "thumbnail", "show_in_graphql": 1, "graphql_field_name": "favicon" },
+      { "key": "field_b_og_image", "label": "OG Image (default)", "name": "og_image_default", "type": "image", "return_format": "array", "show_in_graphql": 1, "graphql_field_name": "ogImageDefault" },
+      { "key": "field_b_default_service", "label": "Default Service", "name": "default_service", "type": "post_object", "post_type": ["service"], "return_format": "object", "allow_null": 1, "multiple": 0, "show_in_graphql": 1, "graphql_field_name": "defaultService" },
+
+      { "key": "field_b_tab_colors", "label": "Colors", "name": "", "type": "tab", "placement": "top" },
+      { "key": "field_b_color_primary", "label": "Color: Primary", "name": "color_primary", "type": "color_picker", "default_value": "#C2410C", "show_in_graphql": 1, "graphql_field_name": "colorPrimary" },
+      { "key": "field_b_color_primary_fg", "label": "Color: Primary Foreground", "name": "color_primary_fg", "type": "color_picker", "default_value": "#FFFFFF", "show_in_graphql": 1, "graphql_field_name": "colorPrimaryFg" },
+      { "key": "field_b_color_accent", "label": "Color: Accent", "name": "color_accent", "type": "color_picker", "default_value": "#0EA5E9", "show_in_graphql": 1, "graphql_field_name": "colorAccent" },
+      { "key": "field_b_color_background", "label": "Color: Background", "name": "color_background", "type": "color_picker", "default_value": "#FFFFFF", "show_in_graphql": 1, "graphql_field_name": "colorBackground" },
+      { "key": "field_b_color_surface", "label": "Color: Surface", "name": "color_surface", "type": "color_picker", "default_value": "#FAFAF9", "show_in_graphql": 1, "graphql_field_name": "colorSurface" },
+      { "key": "field_b_color_surface_muted", "label": "Color: Surface Muted", "name": "color_surface_muted", "type": "color_picker", "default_value": "#F5F5F4", "show_in_graphql": 1, "graphql_field_name": "colorSurfaceMuted" },
+      { "key": "field_b_color_text", "label": "Color: Text", "name": "color_text", "type": "color_picker", "default_value": "#1C1917", "show_in_graphql": 1, "graphql_field_name": "colorText" },
+      { "key": "field_b_color_text_muted", "label": "Color: Text Muted", "name": "color_text_muted", "type": "color_picker", "default_value": "#78716C", "show_in_graphql": 1, "graphql_field_name": "colorTextMuted" },
+      { "key": "field_b_color_border", "label": "Color: Border", "name": "color_border", "type": "color_picker", "default_value": "#E7E5E4", "show_in_graphql": 1, "graphql_field_name": "colorBorder" },
+
+      { "key": "field_b_tab_typography", "label": "Typography", "name": "", "type": "tab" },
+      { "key": "field_b_font_display", "label": "Font: Display", "name": "font_display", "type": "text", "default_value": "Playfair Display", "show_in_graphql": 1, "graphql_field_name": "fontDisplay" },
+      { "key": "field_b_font_body", "label": "Font: Body", "name": "font_body", "type": "text", "default_value": "Inter", "show_in_graphql": 1, "graphql_field_name": "fontBody" },
+      { "key": "field_b_h_display", "label": "Heading: Display Size (px)", "name": "h_display_size", "type": "number", "default_value": 64, "show_in_graphql": 1, "graphql_field_name": "hDisplaySize" },
+      { "key": "field_b_h_1", "label": "Heading: H1 Size (px)", "name": "h_1_size", "type": "number", "default_value": 48, "show_in_graphql": 1, "graphql_field_name": "h1Size" },
+      { "key": "field_b_h_2", "label": "Heading: H2 Size (px)", "name": "h_2_size", "type": "number", "default_value": 32, "show_in_graphql": 1, "graphql_field_name": "h2Size" },
+      { "key": "field_b_h_3", "label": "Heading: H3 Size (px)", "name": "h_3_size", "type": "number", "default_value": 24, "show_in_graphql": 1, "graphql_field_name": "h3Size" },
+      { "key": "field_b_h_4", "label": "Heading: H4 Size (px)", "name": "h_4_size", "type": "number", "default_value": 20, "show_in_graphql": 1, "graphql_field_name": "h4Size" },
+      { "key": "field_b_body_lg", "label": "Body: Large (px)", "name": "body_lg", "type": "number", "default_value": 18, "show_in_graphql": 1, "graphql_field_name": "bodyLg" },
+      { "key": "field_b_body_md", "label": "Body: Medium (px)", "name": "body_md", "type": "number", "default_value": 16, "show_in_graphql": 1, "graphql_field_name": "bodyMd" },
+      { "key": "field_b_body_sm", "label": "Body: Small (px)", "name": "body_sm", "type": "number", "default_value": 14, "show_in_graphql": 1, "graphql_field_name": "bodySm" },
+
+      { "key": "field_b_tab_spacing", "label": "Spacing & Radii", "name": "", "type": "tab" },
+      { "key": "field_b_space_xs", "label": "Space: xs (px)", "name": "space_xs", "type": "number", "default_value": 4, "show_in_graphql": 1, "graphql_field_name": "spaceXs" },
+      { "key": "field_b_space_sm", "label": "Space: sm (px)", "name": "space_sm", "type": "number", "default_value": 8, "show_in_graphql": 1, "graphql_field_name": "spaceSm" },
+      { "key": "field_b_space_md", "label": "Space: md (px)", "name": "space_md", "type": "number", "default_value": 16, "show_in_graphql": 1, "graphql_field_name": "spaceMd" },
+      { "key": "field_b_space_lg", "label": "Space: lg (px)", "name": "space_lg", "type": "number", "default_value": 24, "show_in_graphql": 1, "graphql_field_name": "spaceLg" },
+      { "key": "field_b_space_xl", "label": "Space: xl (px)", "name": "space_xl", "type": "number", "default_value": 40, "show_in_graphql": 1, "graphql_field_name": "spaceXl" },
+      { "key": "field_b_space_2xl", "label": "Space: 2xl (px)", "name": "space_2xl", "type": "number", "default_value": 64, "show_in_graphql": 1, "graphql_field_name": "space2xl" },
+      { "key": "field_b_radius_sm", "label": "Radius: sm (px)", "name": "radius_sm", "type": "number", "default_value": 4, "show_in_graphql": 1, "graphql_field_name": "radiusSm" },
+      { "key": "field_b_radius_md", "label": "Radius: md (px)", "name": "radius_md", "type": "number", "default_value": 8, "show_in_graphql": 1, "graphql_field_name": "radiusMd" },
+      { "key": "field_b_radius_lg", "label": "Radius: lg (px)", "name": "radius_lg", "type": "number", "default_value": 16, "show_in_graphql": 1, "graphql_field_name": "radiusLg" },
+      { "key": "field_b_container_lg", "label": "Container: Large (px)", "name": "container_lg", "type": "number", "default_value": 1280, "show_in_graphql": 1, "graphql_field_name": "containerLg" },
+
+      { "key": "field_b_tab_buttons", "label": "Button Variants", "name": "", "type": "tab" },
+      {
+        "key": "field_b_button_variants",
+        "label": "Button Variants",
+        "name": "button_variants",
+        "type": "repeater",
+        "instructions": "Three locked variants: solid, outline, ghost. Add one row per variant.",
+        "min": 0,
+        "max": 3,
+        "layout": "block",
+        "button_label": "Add variant",
+        "show_in_graphql": 1,
+        "graphql_field_name": "buttonVariants",
+        "sub_fields": [
+          { "key": "field_b_btn_name", "label": "Variant Name", "name": "variant_name", "type": "select", "choices": { "solid": "solid", "outline": "outline", "ghost": "ghost" }, "default_value": "solid", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "variantName" },
+          { "key": "field_b_btn_bg", "label": "Background", "name": "bg", "type": "color_picker", "show_in_graphql": 1, "graphql_field_name": "bg" },
+          { "key": "field_b_btn_text", "label": "Text Color", "name": "text_color", "type": "color_picker", "show_in_graphql": 1, "graphql_field_name": "textColor" },
+          { "key": "field_b_btn_hover_bg", "label": "Hover Background", "name": "hover_bg", "type": "color_picker", "show_in_graphql": 1, "graphql_field_name": "hoverBg" }
+        ]
+      },
+
+      { "key": "field_b_tab_contact", "label": "Contact & Menus", "name": "", "type": "tab" },
+      { "key": "field_b_contact_phone", "label": "Contact Phone", "name": "contact_phone", "type": "text", "show_in_graphql": 1, "graphql_field_name": "contactPhone" },
+      { "key": "field_b_contact_email", "label": "Contact Email", "name": "contact_email", "type": "email", "instructions": "Should use the brand domain, not gmail/yahoo — TCR vetters flag free-mail addresses on established businesses.", "show_in_graphql": 1, "graphql_field_name": "contactEmail" },
+      { "key": "field_b_header_menu", "label": "Header Menu", "name": "header_menu", "type": "post_object", "post_type": ["menu"], "return_format": "object", "allow_null": 1, "multiple": 0, "show_in_graphql": 1, "graphql_field_name": "headerMenu" },
+      { "key": "field_b_footer_menu", "label": "Footer Menu", "name": "footer_menu", "type": "post_object", "post_type": ["menu"], "return_format": "object", "allow_null": 1, "multiple": 0, "show_in_graphql": 1, "graphql_field_name": "footerMenu" },
+
+      { "key": "field_b_tab_a2p", "label": "A2P / Compliance", "name": "", "type": "tab" },
+      { "key": "field_b_legal_name", "label": "Legal Business Name", "name": "legal_business_name", "type": "text", "instructions": "MUST match the EIN/CP-575 letter exactly. TCR rejects brands when this differs from displayed name.", "show_in_graphql": 1, "graphql_field_name": "legalBusinessName" },
+      { "key": "field_b_addr_street", "label": "Street Address", "name": "address_street", "type": "text", "show_in_graphql": 1, "graphql_field_name": "addressStreet" },
+      { "key": "field_b_addr_city", "label": "City", "name": "address_city", "type": "text", "show_in_graphql": 1, "graphql_field_name": "addressCity" },
+      { "key": "field_b_addr_region", "label": "State / Region", "name": "address_region", "type": "text", "show_in_graphql": 1, "graphql_field_name": "addressRegion" },
+      { "key": "field_b_addr_postal", "label": "Postal Code", "name": "address_postal", "type": "text", "show_in_graphql": 1, "graphql_field_name": "addressPostal" },
+      { "key": "field_b_addr_country", "label": "Country", "name": "address_country", "type": "text", "default_value": "US", "show_in_graphql": 1, "graphql_field_name": "addressCountry" },
+      { "key": "field_b_support_email", "label": "Support Email (HELP keyword)", "name": "support_email", "type": "email", "instructions": "Email address that responds to HELP requests. Required by TCR error 852.", "show_in_graphql": 1, "graphql_field_name": "supportEmail" },
+
+      { "key": "field_b_sms_program", "label": "SMS Program Name", "name": "sms_program_name", "type": "text", "instructions": "Public-facing program name, e.g. \"RespiteCare Updates\".", "show_in_graphql": 1, "graphql_field_name": "smsProgramName" },
+      { "key": "field_b_sms_use_case", "label": "SMS Use Case", "name": "sms_use_case", "type": "text", "instructions": "Short description of message types — drops into the consent label. e.g. \"appointment reminders, service updates\".", "show_in_graphql": 1, "graphql_field_name": "smsUseCase" },
+      { "key": "field_b_sms_frequency", "label": "SMS Frequency Disclosure", "name": "sms_frequency", "type": "text", "default_value": "Msg frequency varies", "instructions": "e.g. \"Msg frequency varies\" or \"up to 4 msgs/month\".", "show_in_graphql": 1, "graphql_field_name": "smsFrequency" },
+      { "key": "field_b_sms_opt_in", "label": "Opt-In Method", "name": "sms_opt_in_method", "type": "radio", "choices": { "web_form": "Web form on this site", "offline": "Offline only (in-person, paper, voice)", "both": "Both web form and offline" }, "default_value": "web_form", "return_format": "value", "show_in_graphql": 1, "graphql_field_name": "smsOptInMethod" },
+      { "key": "field_b_sms_offline_flow", "label": "Offline Opt-In Flow Description", "name": "sms_offline_flow", "type": "textarea", "rows": 4, "instructions": "Required when opt-in method is offline or both. Narrate exactly how customers consent (e.g. \"Customers sign a paper consent form during their initial in-home assessment …\"). Addresses TCR error 30909.", "show_in_graphql": 1, "graphql_field_name": "smsOfflineFlow" },
+      {
+        "key": "field_b_sms_samples",
+        "label": "SMS Sample Messages",
+        "name": "sms_sample_messages",
+        "type": "repeater",
+        "instructions": "At least 2 sample messages. Each MUST contain the brand name and STOP/HELP language.",
+        "min": 0,
+        "max": 0,
+        "layout": "table",
+        "button_label": "Add sample message",
+        "show_in_graphql": 1,
+        "graphql_field_name": "smsSampleMessages",
+        "sub_fields": [
+          { "key": "field_b_sms_sample_text", "label": "Message Text", "name": "text", "type": "textarea", "rows": 3, "required": 1, "show_in_graphql": 1, "graphql_field_name": "text" }
+        ]
+      },
+
+      { "key": "field_b_contact_form_embed", "label": "Contact Form Embed (HTML)", "name": "contact_form_embed", "type": "textarea", "rows": 8, "instructions": "Paste the third-party form embed script (e.g. GoHighLevel, HubSpot, JotForm). Renders verbatim on /contact. Leave empty to show 'Call us' fallback instead.", "show_in_graphql": 1, "graphql_field_name": "contactFormEmbed" },
+
+      { "key": "field_b_tab_legal", "label": "Legal Pages", "name": "", "type": "tab" },
+      { "key": "field_b_privacy_body", "label": "Privacy Policy Body (HTML)", "name": "privacy_policy_body", "type": "textarea", "rows": 16, "instructions": "Full HTML for /privacy. Use h2/h3 headings, p, ul/li tags. Must include the SMS section with the carrier-canonical non-sharing clause.", "show_in_graphql": 1, "graphql_field_name": "privacyPolicyBody" },
+      { "key": "field_b_terms_body", "label": "Terms of Service Body (HTML)", "name": "terms_body", "type": "textarea", "rows": 16, "instructions": "Full HTML for /terms. Must include an \"SMS Messaging Terms\" section: program name, frequency, STOP/HELP, support contact, carrier liability disclaimer.", "show_in_graphql": 1, "graphql_field_name": "termsBody" },
+      { "key": "field_b_privacy_updated", "label": "Privacy Policy Last Updated", "name": "privacy_updated_at", "type": "date_picker", "display_format": "F j, Y", "return_format": "Y-m-d", "show_in_graphql": 1, "graphql_field_name": "privacyUpdatedAt" },
+      { "key": "field_b_terms_updated", "label": "Terms Last Updated", "name": "terms_updated_at", "type": "date_picker", "display_format": "F j, Y", "return_format": "Y-m-d", "show_in_graphql": 1, "graphql_field_name": "termsUpdatedAt" }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "brand" }]],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "brandDetails",
+    "map_graphql_types_from_location_rules": 0
+  }
+]

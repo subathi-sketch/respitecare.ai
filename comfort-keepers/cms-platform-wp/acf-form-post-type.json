@@ -1,0 +1,67 @@
+[
+    {
+        "key": "post_type_cmsform",
+        "title": "Forms",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "form",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "labels": {
+            "name": "Forms",
+            "singular_name": "Form",
+            "menu_name": "Forms",
+            "all_items": "All Forms",
+            "edit_item": "Edit Form",
+            "view_item": "View Form",
+            "view_items": "View Forms",
+            "add_new_item": "Add New Form",
+            "add_new": "Add New Form",
+            "new_item": "New Form",
+            "search_items": "Search Forms",
+            "not_found": "No forms found",
+            "not_found_in_trash": "No forms found in Trash"
+        },
+        "description": "Standalone hosted form pages served by Next at /f/<slug>.",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": false,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": 26,
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-feedback"
+        },
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "revisions"
+        ],
+        "taxonomies": [],
+        "has_archive": false,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "no_permalink"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "show_in_graphql": true,
+        "graphql_single_name": "form",
+        "graphql_plural_name": "forms"
+    }
+]

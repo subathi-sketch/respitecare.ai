@@ -1,0 +1,23 @@
+[
+  {
+    "key": "group_author_details",
+    "title": "Author Details",
+    "fields": [
+      { "key": "field_a_role", "label": "Role", "name": "role", "type": "text", "instructions": "e.g. 'Content Strategist', 'RN, Geriatric Care Manager'", "show_in_graphql": 1, "graphql_field_name": "role" },
+      { "key": "field_a_credentials", "label": "Credentials", "name": "credentials", "type": "text", "instructions": "Letters/certifications shown next to the name, e.g. 'RN, MSN'", "show_in_graphql": 1, "graphql_field_name": "credentials" },
+      { "key": "field_a_bio", "label": "Bio", "name": "bio", "type": "textarea", "rows": 4, "show_in_graphql": 1, "graphql_field_name": "bio" },
+      { "key": "field_a_photo", "label": "Photo", "name": "photo", "type": "image", "return_format": "array", "preview_size": "medium", "show_in_graphql": 1, "graphql_field_name": "photo" },
+      { "key": "field_a_editorial_url", "label": "Editorial Page URL", "name": "editorial_url", "type": "url", "instructions": "Link to the author's full bio page (for E-E-A-T schema).", "show_in_graphql": 1, "graphql_field_name": "editorialUrl" }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "cms_author" }]],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "authorDetails",
+    "map_graphql_types_from_location_rules": 0
+  }
+]

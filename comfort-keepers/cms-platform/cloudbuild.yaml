@@ -1,0 +1,84 @@
+# Cloud Build pipeline for cms-platform.
+#
+# Project: wigoh-481303
+# Convention: matches comfort-keepers/ck-ppc-sites + ck-seo-sites/*.
+# Extra: a preflight stage between push and deploy boots the built image and
+# runs scripts/preflight-check.sh against it. Deploy is gated on preflight pass.
+
+steps:
+  # 1. Build the image.
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/comfort-keepers/cms-platform'
+      - '-f'
+      - 'comfort-keepers/cms-platform/Dockerfile'
+      - 'comfort-keepers/cms-platform'
+
+  # 2. Push to Artifact Registry.
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/comfort-keepers/cms-platform'
+
+  # 3. Check the built image before sending traffic to it.
+  - name: 'gcr.io/cloud-builders/docker'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        docker network create preflight-net
+        cleanup() {
+          docker logs --tail 50 preflight-target || true
+          docker rm -f preflight-target || true
+          docker network rm preflight-net || true
+        }
+        trap cleanup EXIT
+        docker run -d --name preflight-target --network preflight-net \
+          -e WP_GRAPHQL_ENDPOINT="${_WP_GRAPHQL_ENDPOINT}" \
+          -e PORT=8080 \
+          us-central1-docker.pkg.dev/$PROJECT_ID/comfort-keepers/cms-platform
+        for attempt in {1..30}; do
+          if docker run --rm --network preflight-net curlimages/curl:8.9.1 \
+              -fsS -o /dev/null --max-time 3 \
+              -H "Host: respitecare.ai" http://preflight-target:8080/; then
+            break
+          fi
+          sleep 1
+        done
+        docker run --rm --network preflight-net \
+          -v /workspace/comfort-keepers/cms-platform/scripts:/scripts:ro \
+          -e BASE_URL=http://preflight-target:8080 \
+          -e BRANDS="respitecare.ai" \
+          --entrypoint sh curlimages/curl:8.9.1 /scripts/preflight-check.sh
+
+  # 4. Deploy to Cloud Run after preflight passes.
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'cms-platform'
+      - '--image=us-central1-docker.pkg.dev/$PROJECT_ID/comfort-keepers/cms-platform'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--min-instances=1'
+      - '--max-instances=2'
+      - '--port=8080'
+      - '--service-account=cloudrun-runtime@wigoh-481303.iam.gserviceaccount.com'
+      - '--set-env-vars=WP_GRAPHQL_ENDPOINT=${_WP_GRAPHQL_ENDPOINT},WP_REST_ORIGIN=${_WP_REST_ORIGIN},WP_API_USER=${_WP_API_USER},NODE_ENV=production'
+      - '--set-secrets=WP_API_PASS=cms-platform-wp-api-pass:latest'
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/comfort-keepers/cms-platform'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'N1_HIGHCPU_8'
+
+substitutions:
+  _WP_GRAPHQL_ENDPOINT: 'https://www.blog.aimarketingtechnology.com/graphql'
+  _WP_REST_ORIGIN: 'https://www.blog.aimarketingtechnology.com'
+  _WP_API_USER: 'cms-api'

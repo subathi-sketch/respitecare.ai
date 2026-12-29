@@ -1,0 +1,59 @@
+[
+  {
+    "key": "group_blog_post_details",
+    "title": "Blog Post Details",
+    "fields": [
+      { "key": "field_bp_brand", "label": "Brand", "name": "brand", "type": "post_object", "post_type": ["brand"], "return_format": "object", "allow_null": 0, "multiple": 0, "required": 1, "show_in_graphql": 1, "graphql_field_name": "brand" },
+      { "key": "field_bp_locations", "label": "Locations (optional)", "name": "locations", "type": "post_object", "post_type": ["location"], "return_format": "object", "allow_null": 1, "multiple": 1, "instructions": "Leave empty to show on the apex domain and all city subdomains. Pick one or more cities to restrict this post to those subdomains only.", "show_in_graphql": 1, "graphql_field_name": "locations" },
+      { "key": "field_bp_dek", "label": "Dek (subtitle)", "name": "dek", "type": "textarea", "rows": 2, "instructions": "One-line summary shown under the title in the hero and on cards.", "show_in_graphql": 1, "graphql_field_name": "dek" },
+      { "key": "field_bp_hero_image", "label": "Hero Image", "name": "hero_image", "type": "image", "return_format": "array", "show_in_graphql": 1, "graphql_field_name": "heroImage" },
+
+      { "key": "field_bp_tab_authors", "label": "Authors", "name": "", "type": "tab" },
+      { "key": "field_bp_author", "label": "Author", "name": "author", "type": "post_object", "post_type": ["cms_author"], "return_format": "object", "allow_null": 0, "multiple": 0, "required": 1, "show_in_graphql": 1, "graphql_field_name": "author" },
+      { "key": "field_bp_reviewer", "label": "Reviewer (optional)", "name": "reviewer", "type": "post_object", "post_type": ["cms_author"], "return_format": "object", "allow_null": 1, "multiple": 0, "instructions": "Adds a 'Reviewed by' line for E-E-A-T credibility.", "show_in_graphql": 1, "graphql_field_name": "reviewer" },
+
+      { "key": "field_bp_tab_body", "label": "Body", "name": "", "type": "tab" },
+      { "key": "field_bp_body", "label": "Body", "name": "body", "type": "wysiwyg", "tabs": "all", "media_upload": 1, "instructions": "Long-form article content. Headings (H2/H3), lists, links, images all supported.", "show_in_graphql": 1, "graphql_field_name": "body" },
+
+      { "key": "field_bp_tab_faqs", "label": "FAQs", "name": "", "type": "tab" },
+      {
+        "key": "field_bp_faqs",
+        "label": "FAQs",
+        "name": "faqs",
+        "type": "repeater",
+        "instructions": "Optional. If present, renders as an accordion at the end of the article and emits FAQPage schema for SEO.",
+        "min": 0,
+        "max": 0,
+        "layout": "block",
+        "button_label": "Add FAQ",
+        "show_in_graphql": 1,
+        "graphql_field_name": "faqs",
+        "sub_fields": [
+          { "key": "field_bp_faq_q", "label": "Question", "name": "question", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "question" },
+          { "key": "field_bp_faq_a", "label": "Answer", "name": "answer", "type": "textarea", "rows": 4, "required": 1, "show_in_graphql": 1, "graphql_field_name": "answer" }
+        ]
+      },
+
+      { "key": "field_bp_tab_meta", "label": "Meta", "name": "", "type": "tab" },
+      { "key": "field_bp_read_time", "label": "Read time (minutes)", "name": "read_time_minutes", "type": "number", "instructions": "Optional override. If empty, the platform auto-calculates from word count (~225 wpm).", "show_in_graphql": 1, "graphql_field_name": "readTimeMinutes" },
+      { "key": "field_bp_last_updated", "label": "Last Updated", "name": "last_updated_at", "type": "date_picker", "display_format": "F j, Y", "return_format": "Y-m-d", "instructions": "Optional. If empty, the platform falls back to the post's modified date.", "show_in_graphql": 1, "graphql_field_name": "lastUpdatedAt" },
+
+      { "key": "field_bp_tab_seo", "label": "SEO", "name": "", "type": "tab" },
+      { "key": "field_bp_meta_title", "label": "Meta Title", "name": "meta_title", "type": "text", "show_in_graphql": 1, "graphql_field_name": "metaTitle" },
+      { "key": "field_bp_meta_description", "label": "Meta Description", "name": "meta_description", "type": "textarea", "rows": 3, "show_in_graphql": 1, "graphql_field_name": "metaDescription" },
+      { "key": "field_bp_canonical_url", "label": "Canonical URL", "name": "canonical_url", "type": "url", "show_in_graphql": 1, "graphql_field_name": "canonicalUrl" },
+      { "key": "field_bp_robots", "label": "Robots", "name": "robots", "type": "text", "default_value": "index,follow", "show_in_graphql": 1, "graphql_field_name": "robots" },
+      { "key": "field_bp_og_image", "label": "OG Image", "name": "og_image", "type": "image", "return_format": "array", "show_in_graphql": 1, "graphql_field_name": "ogImage" }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "blog_post" }]],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "blogPostDetails",
+    "map_graphql_types_from_location_rules": 0
+  }
+]

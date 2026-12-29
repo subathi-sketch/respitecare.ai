@@ -1,0 +1,55 @@
+[
+  {
+    "key": "group_service_card",
+    "title": "Service Card",
+    "fields": [
+      { "key": "field_svc_brand", "label": "Brand", "name": "brand", "type": "post_object", "post_type": ["brand"], "return_format": "object", "allow_null": 0, "multiple": 0, "required": 1, "show_in_graphql": 1, "graphql_field_name": "brand" },
+      { "key": "field_svc_icon", "label": "Icon (lucide name)", "name": "icon", "type": "text", "instructions": "kebab-case lucide name, e.g. 'home-heart', 'sun', 'calendar-clock'", "show_in_graphql": 1, "graphql_field_name": "icon" },
+      { "key": "field_svc_summary", "label": "Summary", "name": "summary", "type": "textarea", "rows": 3, "required": 1, "show_in_graphql": 1, "graphql_field_name": "summary" },
+      { "key": "field_svc_features", "label": "Features", "name": "features", "type": "repeater", "min": 0, "max": 0, "layout": "table", "button_label": "Add feature", "show_in_graphql": 1, "graphql_field_name": "features", "sub_fields": [
+        { "key": "field_svc_feature_text", "label": "Feature", "name": "text", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "text" }
+      ]},
+      { "key": "field_svc_order", "label": "Display Order", "name": "display_order", "type": "number", "default_value": 0, "show_in_graphql": 1, "graphql_field_name": "displayOrder" }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "service" }]],
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "serviceDetails",
+    "map_graphql_types_from_location_rules": 0,
+    "menu_order": 0, "position": "normal", "style": "default", "label_placement": "top", "instruction_placement": "label"
+  },
+  {
+    "key": "group_testimonial_card",
+    "title": "Testimonial Card",
+    "fields": [
+      { "key": "field_t_brand", "label": "Brand", "name": "brand", "type": "post_object", "post_type": ["brand"], "return_format": "object", "allow_null": 0, "multiple": 0, "required": 1, "show_in_graphql": 1, "graphql_field_name": "brand" },
+      { "key": "field_t_quote", "label": "Quote", "name": "quote", "type": "textarea", "rows": 4, "required": 1, "show_in_graphql": 1, "graphql_field_name": "quote" },
+      { "key": "field_t_author_name", "label": "Author Name", "name": "author_name", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "authorName" },
+      { "key": "field_t_author_role", "label": "Author Role / Relationship", "name": "author_role", "type": "text", "instructions": "e.g. 'Daughter caring for mom with dementia'", "show_in_graphql": 1, "graphql_field_name": "authorRole" },
+      { "key": "field_t_city", "label": "City", "name": "city", "type": "text", "show_in_graphql": 1, "graphql_field_name": "city" },
+      { "key": "field_t_order", "label": "Display Order", "name": "display_order", "type": "number", "default_value": 0, "show_in_graphql": 1, "graphql_field_name": "displayOrder" }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "testimonial" }]],
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "testimonialDetails",
+    "map_graphql_types_from_location_rules": 0,
+    "menu_order": 0, "position": "normal", "style": "default", "label_placement": "top", "instruction_placement": "label"
+  },
+  {
+    "key": "group_faq_card",
+    "title": "FAQ Card",
+    "fields": [
+      { "key": "field_f_brand", "label": "Brand", "name": "brand", "type": "post_object", "post_type": ["brand"], "return_format": "object", "allow_null": 0, "multiple": 0, "required": 1, "show_in_graphql": 1, "graphql_field_name": "brand" },
+      { "key": "field_f_question", "label": "Question", "name": "question", "type": "text", "required": 1, "show_in_graphql": 1, "graphql_field_name": "question" },
+      { "key": "field_f_answer", "label": "Answer", "name": "answer", "type": "textarea", "rows": 4, "required": 1, "show_in_graphql": 1, "graphql_field_name": "answer" },
+      { "key": "field_f_order", "label": "Display Order", "name": "display_order", "type": "number", "default_value": 0, "show_in_graphql": 1, "graphql_field_name": "displayOrder" }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "faq" }]],
+    "active": true,
+    "show_in_graphql": 1,
+    "graphql_field_name": "faqDetails",
+    "map_graphql_types_from_location_rules": 0,
+    "menu_order": 0, "position": "normal", "style": "default", "label_placement": "top", "instruction_placement": "label"
+  }
+]
