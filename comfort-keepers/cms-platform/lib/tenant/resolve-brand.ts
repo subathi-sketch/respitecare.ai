@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { gql, firstOf } from "../wp/client";
 import { GET_BRAND_BY_DOMAIN } from "../wp/queries/brand";
 import { applyDevHostSwap } from "./dev-hosts";
@@ -226,7 +227,6 @@ export type ParsedHost = {
  */
 export async function resolveBrand(): Promise<ParsedHost | null> {
   if (typeof window !== "undefined") return null;
-  const { headers } = eval("require")("next/headers");
   const headersList = await headers();
   const rawHost = headersList.get("x-forwarded-host") || headersList.get("host");
   if (!rawHost) return null;
