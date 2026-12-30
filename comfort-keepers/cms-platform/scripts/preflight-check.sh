@@ -311,21 +311,6 @@ check_contact_form_present() {
   fail "$host/contact  no <form> or recognized embed widget"
 }
 
-check_respitecare_city_forms() {
-  code=$(curl_with_host "respitecare.ai" "/")
-  if [ "$code" != "200" ]; then
-    fail "respitecare.ai/  city directory status=$code"
-    return
-  fi
-
-  city_hosts=$(grep -oE 'href="https://[a-z0-9-]+\.respitecare\.ai/"' "$BODY" |
-    sed -E 's@href="https://([^/]+)/"@\1@' |
-    sort -u)
-  for city_host in $city_hosts; do
-    check_contact_form_present "$city_host"
-  done
-}
-
 check_page() {
   host="$1"
   path="$2"
@@ -447,9 +432,13 @@ for brand in $BRANDS; do
   for page in $PAGES; do
     check_page "$brand" "$page"
   done
-  check_contact_form_present "$brand"
   if [ "$brand" = "respitecare.ai" ]; then
-    check_respitecare_city_forms
+    code=$(curl_with_host "$brand" "/contact")
+    if [ "$code" != "200" ] || ! grep -qF 'href="tel:+18006771116"' "$BODY"; then
+      fail "$brand/contact  missing Eldercare Locator phone link"
+    fi
+  else
+    check_contact_form_present "$brand"
   fi
   check_robots_sitemap "$brand"
   check_llms_txt "$brand"

@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Parallel fetching for efficiency
   const [allPosts, allLocations, topics] = await Promise.all([
     getBlogPostsForBrand(brand.databaseId, { subdomain }),
-    getPublicLocationsForBrand(brand),
+    isRespiteCare ? [] : getPublicLocationsForBrand(brand),
     getTopicsForBrand(brand.databaseId, { subdomain })
   ]);
 

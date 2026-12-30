@@ -20,3 +20,6 @@ export const a11yTheme = {
   "--brand-muted-text-strong":
     "color-mix(in srgb, var(--color-text-muted) 85%, #000)",
 } as CSSProperties;
+
+export const outlineActionClass =
+  "inline-flex min-h-12 items-center gap-2 rounded-lg border border-[#176447] bg-white px-4 py-2.5 text-sm font-bold text-[#104b35] transition-colors hover:bg-[#e4f5eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]";

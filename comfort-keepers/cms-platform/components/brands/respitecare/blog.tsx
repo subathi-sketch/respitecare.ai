@@ -1,3 +1,4 @@
+import { withRespiteCareSummaryEdits } from "@/lib/brands/respitecare-editorial";
 import Link from "next/link";
 import {
   Surface,
@@ -11,7 +12,7 @@ import {
 } from "@/components/primitives";
 import { Byline } from "../../blog/byline";
 import { ShareButtons } from "../../blog/share-buttons";
-import { a11yTheme } from "./theme";
+import { a11yTheme, outlineActionClass } from "./theme";
 import { TableOfContents } from "../../blog/table-of-contents";
 import { FaqAccordion } from "../../blog/faq-accordion";
 import { AuthorBioCard } from "../../blog/author-bio-card";
@@ -23,35 +24,69 @@ import type { BlogListProps, BlogPostProps } from "@/lib/brands/registry";
 
 /** Renders the brand-specific magazine-style listing for Respite Care. */
 export function RespiteCareBlogList({
-  posts,
+  posts: cmsPosts,
+  fallbackPosts = [],
   availableTopics,
   activeTopicSlug,
   kindAlias,
-}: BlogListProps) {
+  embedded = false,
+}: BlogListProps & { embedded?: boolean }) {
   const activeTopic = activeTopicSlug
     ? availableTopics.find((t) => t.slug === activeTopicSlug) ?? null
     : null;
     
+  const posts = cmsPosts.map(withRespiteCareSummaryEdits);
   const [featured, ...others] = posts;
 
+  const Wrapper = embedded ? "section" : "main";
+
   return (
-    <main style={a11yTheme} className="bg-slate-50 min-h-screen">
+    <Wrapper id={embedded ? "care-guides" : undefined} style={a11yTheme} className={embedded ? "scroll-mt-36 bg-slate-50" : "min-h-screen bg-slate-50"}>
       {/* Editorial Header: Dynamic title based on selected topic + description. */}
       <Surface variant="muted" pad="2xl" className="border-b bg-white">
          <Container size="lg" padX="lg">
             <Stack direction="column" gap="md" className="max-w-[48rem]">
                <Text size="xs" color="primary" weight="bold" className="uppercase tracking-[0.2em]">Respite Insights</Text>
-               <Heading level={1} size="display" weight="bold">
-                  {activeTopic ? activeTopic.name : "Resources for Caregivers"}
+               <Heading level={embedded ? 2 : 1} size="display" weight="bold">
+                  {activeTopic ? activeTopic.name : kindAlias === "handbooks" ? "Respite care guides" : "Family caregiver stories"}
                </Heading>
                <Text size="lg" color="muted" className="leading-relaxed">
                   {activeTopic 
                     ? `Deep dives and practical advice regarding ${activeTopic.name.toLowerCase()}.`
-                    : "Expert guides, real-life stories, and the support you need to maintain your own well-being while caring for others."}
+                    : kindAlias === "handbooks"
+                      ? "Compare respite care options and prepare questions about visit length, daily support, and costs before you contact a program."
+                      : "Read about how families share caregiving responsibilities and make time for a break."}
                </Text>
+               <Link href="/#planning-respite" className={`${outlineActionClass} self-start`}>
+                 See what to prepare for a respite care visit <span aria-hidden="true">&rarr;</span>
+               </Link>
             </Stack>
          </Container>
       </Surface>
+
+      <nav aria-label="Resource topics" className="border-b border-slate-200 bg-white py-4">
+        <Container size="lg" padX="lg">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            {[{ slug: null, name: "All Resources" }, ...availableTopics].map(({ slug, name }) => {
+              const selected = (activeTopic?.slug ?? null) === slug;
+
+              return (
+                <li key={slug ?? "all-resources"}>
+                  <Link
+                    href={slug ? { pathname: `/${kindAlias}`, query: { topic: slug } } : embedded ? "#care-guides" : `/${kindAlias}`}
+                    aria-current={selected ? "page" : undefined}
+                    className={`flex min-h-12 items-center justify-center rounded-lg border px-3 py-2 text-center text-sm font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${selected
+                      ? "border-emerald-800 bg-emerald-800 text-white"
+                      : "border-slate-200 bg-slate-50 text-slate-800 hover:border-emerald-600 hover:bg-emerald-50"}`}
+                  >
+                    {name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </nav>
 
       {/* Enhanced Magazine Hero: 100% Match for the "Modern POS" floating card UI. */}
       {featured && !activeTopicSlug && (
@@ -69,7 +104,7 @@ export function RespiteCareBlogList({
                   <div className="flex-1 w-full lg:w-1/2">
                     <div className="aspect-[16/10] rounded-3xl overflow-hidden shadow-2xl bg-muted relative border border-slate-100">
                       {featured.heroImage?.sourceUrl && (
-                        <img 
+                        <img loading={embedded ? "lazy" : "eager"} decoding="async"
                           src={featured.heroImage.sourceUrl} 
                           alt="" 
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
@@ -96,7 +131,7 @@ export function RespiteCareBlogList({
                       </div>
                     </Stack>
 
-                    <Heading level={2} size="xl" weight="bold" className="leading-[1.1] text-slate-900 tracking-tight">
+                    <Heading level={embedded ? 3 : 2} size="xl" weight="bold" className="leading-[1.1] text-slate-900 tracking-tight">
                       {featured.title}
                     </Heading>
                     
@@ -117,20 +152,6 @@ export function RespiteCareBlogList({
         </section>
       )}
 
-      {/* Topic Navigator: Sticky bar with blurred glass effect for effortless filtering. */}
-      <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b py-4">
-        <Container size="lg" padX="lg">
-          <div className="flex items-center gap-8 overflow-x-auto no-scrollbar scroll-smooth">
-            <Link href={`/${kindAlias}`} className={`text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap ${!activeTopicSlug ? 'text-primary' : 'text-muted hover:text-text'}`}>All Resources</Link>
-            {availableTopics.map(t => (
-              <Link key={t.slug} href={`/${kindAlias}?topic=${t.slug}`} className={`text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap transition-colors ${activeTopicSlug === t.slug ? 'text-primary' : 'text-muted hover:text-text'}`}>
-                {t.name}
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </nav>
-
       {/* Content Feed: A 3-column card grid highlighting readability and visual breathing room. */}
       <Container size="lg" padX="lg" className="py-2xl">
         {posts.length > 0 ? (
@@ -140,7 +161,7 @@ export function RespiteCareBlogList({
                 <Stack direction="column" gap="lg" className="h-full">
                   <div className="aspect-[4/3] rounded-[2rem] overflow-hidden bg-white relative border shadow-sm group-hover:shadow-md transition-shadow">
                     {p.heroImage?.sourceUrl && (
-                      <img src={p.heroImage.sourceUrl} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <img loading="lazy" decoding="async" src={p.heroImage.sourceUrl} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     )}
                   </div>
                   <Stack direction="column" gap="sm" className="flex-1">
@@ -151,7 +172,7 @@ export function RespiteCareBlogList({
                       <Text size="xs" color="muted">•</Text>
                       <Text size="xs" color="muted">{p.date ? new Date(p.date).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}</Text>
                     </Stack>
-                    <Heading level={2} size="md" weight="bold" className="group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                    <Heading level={embedded ? 3 : 2} size="md" weight="bold" className="group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                       {p.title}
                     </Heading>
                     <Text size="sm" color="muted" className="line-clamp-2 leading-relaxed">{p.dek}</Text>
@@ -164,12 +185,31 @@ export function RespiteCareBlogList({
             ))}
           </Grid>
         ) : (
-          <Surface variant="muted" pad="2xl" radius="xl" className="text-center border-2 border-dashed">
-            <Text color="muted">We are currently curating more insights for this topic.</Text>
-          </Surface>
+          <section aria-labelledby="other-resources" className="space-y-4 rounded-2xl border border-[#dce8de] bg-[#f5f8f3] p-5 sm:p-8">
+            <h2 id="other-resources" className="font-display text-2xl font-bold text-text">Explore other caregiver resources</h2>
+            {activeTopic && (
+              <p className="text-text-muted">There are no articles about {activeTopic.name.toLowerCase()} in this section yet. Try one of these published resources.</p>
+            )}
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {fallbackPosts.map(withRespiteCareSummaryEdits).map((post) => (
+                <li key={post.databaseId}>
+                  <Link href={`/${kindAlias}/${post.slug}`} className="block h-full rounded-xl border border-[#dce8de] bg-white p-4 hover:border-[#176447]">
+                    <span className="font-bold text-[#176447] underline underline-offset-4">{post.title}</span>
+                    <p className="mt-2 text-sm leading-relaxed text-text-muted">{post.dek}</p>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/#what-is-respite-care" className="block h-full rounded-xl border border-[#dce8de] bg-white p-4 hover:border-[#176447]">
+                  <span className="font-bold text-[#176447] underline underline-offset-4">What is respite care?</span>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">Learn how short-term care can give family caregivers a break.</p>
+                </Link>
+              </li>
+            </ul>
+          </section>
         )}
       </Container>
-    </main>
+    </Wrapper>
   );
 }
 
@@ -229,7 +269,7 @@ export function RespiteCareBlogPost({
                 
                 {post.dek && (
                   <Text size="lg" color="muted" className="leading-relaxed text-slate-500 font-medium italic">
-                    "{post.dek}"
+                    {post.dek}
                   </Text>
                 )}
 

@@ -48,8 +48,8 @@ export function buildBlogPostSchema(opts: {
     graph.push({
       "@type": "ImageObject",
       "@id": imageId,
-      url: post.heroImage.sourceUrl,
-      contentUrl: post.heroImage.sourceUrl,
+      url: new URL(post.heroImage.sourceUrl, pageUrl).href,
+      contentUrl: new URL(post.heroImage.sourceUrl, pageUrl).href,
     });
   }
 

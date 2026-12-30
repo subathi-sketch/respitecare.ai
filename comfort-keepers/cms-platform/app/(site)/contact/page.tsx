@@ -4,6 +4,7 @@ import { resolveTenant } from "@/lib/tenant/resolve-tenant";
 import { templatesForBrand } from "@/lib/brands/registry";
 import { ContactTemplate } from "@/components/contact/contact-page";
 import { buildMetadata, brandTitleName } from "@/lib/seo/metadata";
+import { RESPITE_CARE_DOMAIN } from "@/lib/brands/respitecare";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tenant = await resolveTenant();
@@ -14,7 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
     location: tenant.location,
     path: "/contact",
     title: "Contact",
-    description: `Reach ${brandName} to ask about in-home care, check availability near you, or talk through your family's situation with a local care advisor.`,
+    description: tenant.brand.domain === RESPITE_CARE_DOMAIN
+      ? "Find public respite care and caregiver support resources through the U.S. Eldercare Locator."
+      : `Reach ${brandName} to ask about in-home care, check availability near you, or talk through your family's situation with a local care advisor.`,
   });
 }
 

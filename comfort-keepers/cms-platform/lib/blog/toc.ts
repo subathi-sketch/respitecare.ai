@@ -23,13 +23,33 @@ const slugify = (text: string): string =>
     .replace(/\s+/g, "-")
     .slice(0, 80);
 
-const decodeEntities = (s: string): string =>
-  s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+const namedEntities: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: "\u00a0",
+  lsquo: "\u2018",
+  rsquo: "\u2019",
+  ldquo: "\u201c",
+  rdquo: "\u201d",
+  ndash: "\u2013",
+  mdash: "\u2014",
+  hellip: "\u2026",
+};
+
+const decodeEntities = (text: string): string =>
+  text.replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z]+);/gi, (entity, value: string) => {
+    if (!value.startsWith("#")) return namedEntities[value] ?? entity;
+
+    const hex = value[1]?.toLowerCase() === "x";
+    const codePoint = Number.parseInt(value.slice(hex ? 2 : 1), hex ? 16 : 10);
+    if (codePoint === 0 || codePoint > 0x10ffff || (codePoint >= 0xd800 && codePoint <= 0xdfff)) {
+      return "\ufffd";
+    }
+    return String.fromCodePoint(codePoint);
+  });
 
 export function extractToc(html: string): { html: string; toc: TocEntry[] } {
   if (!html) return { html: "", toc: [] };

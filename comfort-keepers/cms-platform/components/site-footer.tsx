@@ -64,9 +64,6 @@ export function SiteFooter({
             <div className="w-full min-w-0 space-y-2 lg:max-w-[28rem]">
               <Link href="/" className="font-display text-xl font-bold">{brand.displayName}{location && ` · ${location.addressLocality || location.city.split(",")[0]}`}</Link>
               {brand.tagline && <p className="text-sm leading-relaxed text-[#e6daef]" style={{ maxWidth: "42ch" }}>{brand.tagline}</p>}
-              {address && <p className="text-sm text-[#e6daef]">{address}</p>}
-              {phone && <a className="block text-sm underline underline-offset-4" href={`tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a>}
-              {email && <a className="block break-words text-sm underline underline-offset-4" href={`mailto:${email}`}>{email}</a>}
             </div>
             <div className="grid w-full min-w-0 grid-cols-1 gap-6 min-[360px]:grid-cols-2 lg:max-w-[32rem]">
               {sections.map((section) => (

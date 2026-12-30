@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Surface,
   Container,
@@ -8,56 +7,13 @@ import {
 } from "@/components/primitives";
 import type { BrandTemplateProps } from "@/lib/brands/registry";
 import { RESPITE_CARE_DOMAIN } from "@/lib/brands/respitecare";
-import { getPublicLocationsForBrand } from "@/lib/wp/location-loader";
 import { FormEmbed } from "./form-embed";
 import { ContactFormUnavailable } from "./city-contact-form";
 
-async function RespiteCareOfficeList({ brand }: Pick<BrandTemplateProps, "brand">) {
-  const locations = await getPublicLocationsForBrand(brand);
-  const offices = locations.filter((office) => office.phone || office.email || office.formData?.trim());
-
-  return (
-    <Surface pad="lg" border radius="lg">
-      <Stack direction="column" gap="md">
-        <Heading level={2} size="md">Contact a local office</Heading>
-        <Text size="md" color="muted">
-          {offices.length
-            ? "Choose your nearest office to ask about respite care and availability."
-            : "Online enquiry options are currently unavailable. Please check back shortly."}
-        </Text>
-        {offices.length > 0 && (
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {offices.map((office) => {
-              const city = office.addressLocality || office.city.split(",")[0];
-              const region = office.addressRegion || office.state;
-              return (
-                <li key={office.databaseId} className="flex flex-col gap-2 rounded-xl border border-border bg-surface-muted p-4">
-                  <Link
-                    href={`https://${office.slug}.${brand.domain}/contact`}
-                    className="font-semibold text-primary underline underline-offset-4"
-                  >
-                    {[city, region].filter(Boolean).join(", ")} <span aria-hidden="true">↗</span>
-                  </Link>
-                  {office.phone && (
-                    <a href={`tel:${office.phone.replace(/[^+0-9]/g, "")}`} className="hover:underline">
-                      {office.phone}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Stack>
-    </Surface>
-  );
-}
-
 export function ContactTemplate({ brand, location }: BrandTemplateProps) {
   const isRespiteCare = brand.domain === RESPITE_CARE_DOMAIN;
-  const brandContact = isRespiteCare && !location ? brand : null;
-  const phone = location?.phone || brandContact?.contactPhone;
-  const email = location?.email || brandContact?.contactEmail?.trim();
+  const phone = location?.phone;
+  const email = location?.email;
   const address = location
     ? [
         location.streetAddress,
@@ -74,51 +30,22 @@ export function ContactTemplate({ brand, location }: BrandTemplateProps) {
   const embed = location?.formData?.trim() || brand.contactFormEmbed?.trim();
   const hasContactDetails = phone || email || address || (showOfflineNotice && brand.sms.offlineFlow);
 
-  if (isRespiteCare && !location) {
+  if (isRespiteCare) {
     return (
-      <main>
-        <header className="bg-[#251739] text-[#fcfaff]">
-          <Container size="lg" padX="lg">
-            <div className="grid items-center gap-8 py-12 md:grid-cols-[1.35fr_1fr] md:py-20">
-              <div className="space-y-5">
-                <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">Let’s talk about respite care.</h1>
-                <p className="max-w-[38rem] text-lg leading-relaxed text-[#e6daef]">
-                  Ask about care options or find a local office that can help you check availability.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#fcfaff] p-6 text-[#251739] sm:p-8">
-                <h2 className="font-display text-xl font-bold">Contact options</h2>
-                <div className="mt-4 flex flex-col items-start gap-3 break-words">
-                  {embed && <a className="font-semibold text-primary underline underline-offset-4" href="#enquiry">Send an enquiry</a>}
-                  {email && <a className="max-w-full font-semibold text-primary underline underline-offset-4" href={`mailto:${email}`}>{email}</a>}
-                  {phone && <a className="font-semibold text-primary underline underline-offset-4" href={`tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a>}
-                  <a className="font-semibold text-primary underline underline-offset-4" href="#local-offices">Find a local office</a>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </header>
+      <main className="bg-surface-muted">
         <Container size="lg" padX="lg">
-          <div className="space-y-8 py-10 md:py-14">
-            {embed && (
-              <section id="enquiry" className="scroll-mt-28">
-                <Surface pad="lg" border radius="lg">
-                  <Stack direction="column" gap="md">
-                    <Heading level={2} size="md">Send an enquiry</Heading>
-                    <FormEmbed html={embed} />
-                  </Stack>
-                </Surface>
-              </section>
-            )}
-            <div id="local-offices" className="scroll-mt-28" data-contact-form-missing={embed ? undefined : true}>
-              <RespiteCareOfficeList brand={brand} />
+          <div className="grid items-center gap-8 py-12 md:grid-cols-2 md:py-20">
+            <div className="space-y-4">
+              <h1 className="font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">Contact and support</h1>
+              <p className="max-w-[34rem] text-lg leading-relaxed text-text-muted">
+                For help finding local services for older adults and family caregivers, contact the federal Eldercare Locator.
+              </p>
             </div>
-            {showOfflineNotice && brand.sms.offlineFlow && (
-              <section className="border-t border-border pt-6">
-                <Heading level={2} size="sm">SMS Consent</Heading>
-                <Text size="sm" color="muted" className="mt-2 whitespace-pre-line">{brand.sms.offlineFlow}</Text>
-              </section>
-            )}
+            <section className="space-y-4 rounded-2xl border border-border bg-white p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-bold text-text">Eldercare Locator</h2>
+              <p className="text-text-muted">A public service of the U.S. Administration for Community Living.</p>
+              <a href="tel:+18006771116" className="inline-flex min-h-12 items-center rounded-full bg-[#176447] px-5 py-3 font-bold text-white hover:bg-[#104b35]">Call 1-800-677-1116</a>
+            </section>
           </div>
         </Container>
       </main>
@@ -191,14 +118,12 @@ export function ContactTemplate({ brand, location }: BrandTemplateProps) {
                 </div>
               )}
 
-              <div className="flex-1 min-w-0 w-full" data-contact-form-missing={isRespiteCare && !embed ? true : undefined}>
+              <div className="flex-1 min-w-0 w-full">
                 {embed ? (
                   // Render the brand's third-party form embed. FormEmbed
                   // re-executes <script> tags so HubSpot / GoHighLevel /
                   // JotForm loaders actually run.
                   <FormEmbed html={embed} />
-                ) : isRespiteCare ? (
-                  <RespiteCareOfficeList brand={brand} />
                 ) : (
                   <ContactFormUnavailable />
                 )}

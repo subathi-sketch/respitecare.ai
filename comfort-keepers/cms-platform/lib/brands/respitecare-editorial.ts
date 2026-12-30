@@ -1,4 +1,4 @@
-import type { BlogPostFull } from "@/lib/wp/blog-loader";
+import type { BlogPostFull, BlogPostSummary } from "@/lib/wp/blog-loader";
 
 const MEDICARE_GUIDE_SLUG = "does-medicare-pay-for-respite-care";
 
@@ -24,7 +24,61 @@ const MEDICARE_GUIDE_BODY = `
 <p>Write down the dates, type of care, and help needed. Ask the program whether it requires approval before booking, which providers it will pay, and what you would owe. For local service availability and contact options, <a href="/contact">contact RespiteCare.ai</a>.</p>
 `.trim();
 
+const SIBLINGS_GUIDE_SLUG = "talking-with-siblings-about-sharing-the-load";
+const SIBLINGS_TITLE = "How to Talk With Siblings About Sharing Caregiving Responsibilities";
+const SIBLINGS_DESCRIPTION =
+  "Use a sample conversation and a shared plan to divide caregiving tasks, discuss costs, and schedule respite breaks.";
+
+const SIBLINGS_GUIDE_BODY = `
+<p>Start by naming the help you need and when you need it. Ask each sibling to take responsibility for a specific task or shift, then write down who will cover it and when you will check in again. Where possible, include the person receiving care in decisions about what support feels right to them.</p>
+
+<h2>Start the conversation with one specific request</h2>
+<p>Choose a time when everyone can talk without rushing. Describe what you are currently doing and name the gap you need help filling. You might say:</p>
+<blockquote><p>“I’ve been covering weekday appointments and Saturdays. I need two Saturday mornings off this month. Can we decide who can cover those dates or help arrange respite care?”</p></blockquote>
+<p>Give everyone time to say what they can realistically commit to. If no one can cover both dates, agree on who will look into outside help and when they will report back.</p>
+
+<h2>Divide tasks by availability</h2>
+<ul>
+  <li><strong>In-person help:</strong> Cover a regular visit or provide a ride to an appointment.</li>
+  <li><strong>Help from a distance:</strong> Make scheduling calls, compare respite programs, or maintain the shared calendar.</li>
+  <li><strong>Backup coverage:</strong> Name someone to contact if a sibling has to cancel, and agree on how much notice to give.</li>
+</ul>
+
+<h2>Discuss respite care costs before booking</h2>
+<p>Ask the program for a written estimate that includes the minimum visit length, any extra charges, and the cancellation policy. Agree on who will book the visit, who will pay the bill, and what each person can contribute. If the estimate is higher than the family can manage, use the <a href="/#find-help">Eldercare Locator information</a> to ask about local options.</p>
+
+<h2>Put the plan in writing</h2>
+<p>Record each task, the person responsible, the date, and the backup plan. For a first respite visit, use the <a href="/#planning-respite">respite care planning checklist</a> to prepare a handoff. Check in after the first visit and adjust the plan if it left a gap or asked too much of one person.</p>
+`.trim();
+
+export function withRespiteCareSummaryEdits(post: BlogPostSummary): BlogPostSummary {
+  if (post.slug !== SIBLINGS_GUIDE_SLUG) return post;
+  return {
+    ...post,
+    title: SIBLINGS_TITLE,
+    dek: SIBLINGS_DESCRIPTION,
+    readTimeMinutes: 2,
+    heroImage: {
+      sourceUrl: "/assets/respite-sibling-conversation.webp",
+      altText: "People of different generations talking around a kitchen table",
+    },
+  };
+}
+
 export function withRespiteCareEditorialEdits(post: BlogPostFull): BlogPostFull {
+  if (post.slug === SIBLINGS_GUIDE_SLUG) {
+    return {
+      ...post,
+      ...withRespiteCareSummaryEdits(post),
+      body: SIBLINGS_GUIDE_BODY,
+      metaTitle: "How Siblings Can Share Caregiving Responsibilities",
+      metaDescription: SIBLINGS_DESCRIPTION,
+      author: null,
+      reviewer: null,
+      faqs: [],
+    };
+  }
+
   const reviewer = post.reviewer?.name.trim().toLowerCase() === "carol bradley bursack"
     ? null
     : post.reviewer;

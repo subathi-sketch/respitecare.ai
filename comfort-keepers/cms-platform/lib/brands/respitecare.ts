@@ -7,13 +7,6 @@ export const UNLISTED_RESPITE_CARE_LOCATIONS = new Set(["abilene", "cary", "seat
 
 const PLACEHOLDER_PHONES = new Set(["3255550218", "3361234567", "8599876543"]);
 
-// Published Comfort Keepers office lines, used when WordPress has a placeholder.
-const OFFICE_PHONE_FALLBACKS: Readonly<Record<string, string>> = {
-  abilene: "(325) 240-4222",
-  greensboro: "(336) 664-5787",
-  lexington: "(859) 224-1124",
-};
-
 export function publicContactPhone(domain: string, phone: string | null): string | null {
   if (domain !== RESPITE_CARE_DOMAIN || !phone) return phone;
 
@@ -39,7 +32,7 @@ export function publicLocationForBrand(domain: string, location: Location): Loca
   return {
     ...location,
     ...(matchesOffice ? officeAddress : {}),
-    phone: publicContactPhone(domain, location.phone) ?? OFFICE_PHONE_FALLBACKS[location.slug] ?? null,
+    phone: publicContactPhone(domain, location.phone),
   };
 }
 

@@ -116,6 +116,13 @@ export default async function CatchAll({
       }),
       getTopicsForBrand(tenant.brand.databaseId, { subdomain: tenant.subdomain }),
     ]);
+    const fallbackPosts =
+      tenant.brand.domain === RESPITE_CARE_DOMAIN && activeTopicSlug && posts.length === 0
+        ? (await getBlogPostsForBrand(tenant.brand.databaseId, {
+            kindSlug,
+            subdomain: tenant.subdomain,
+          })).slice(0, 3)
+        : undefined;
     const ListComp = templates?.BlogList ?? DefaultBlogList;
     return (
       <ListComp
@@ -124,6 +131,7 @@ export default async function CatchAll({
         kindAlias={pageKindAlias}
         kindSlug={kindSlug}
         posts={posts}
+        fallbackPosts={fallbackPosts}
         availableTopics={topics}
         activeTopicSlug={activeTopicSlug ?? null}
       />

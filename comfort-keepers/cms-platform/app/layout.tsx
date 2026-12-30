@@ -93,7 +93,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang="en" style={cssVars}>
-      <body className="min-h-screen flex flex-col">
+      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
         {logoOrigin && <link rel="preconnect" href={logoOrigin} />}
         {brand ? (
           <BrandProvider brand={toClientBrand(brand)}>

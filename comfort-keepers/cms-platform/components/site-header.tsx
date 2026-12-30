@@ -20,7 +20,6 @@ export function SiteHeader({
     const links = [
       { label: "About", href: "/about" },
       { label: "Care guides", href: "/handbooks" },
-      { label: "Caregiver stories", href: "/caregivers" },
       ...items.filter((item) => !["/about", "/handbooks", "/caregivers", "/contact"].includes(item.url))
         .map((item) => ({ label: item.label, href: item.url, target: item.target })),
     ];

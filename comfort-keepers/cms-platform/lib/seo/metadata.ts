@@ -9,7 +9,6 @@ import { RESPITE_CARE_DOMAIN } from "@/lib/brands/respitecare";
  * brand words. Unknown domains fall back to the first sentence of the tagline.
  */
 const HOME_TITLE_PHRASES: Record<string, string> = {
-  "respitecare.ai": "Guides and Local Offices for Family Caregivers",
   "comfortcare.ai": "Specialized Palliative & In-Home Support",
   "veteranshomecare.ai": "Home Care & VA Benefits Support",
   "veteranscareservices.com": "Home Care & VA Benefits Support",
@@ -119,8 +118,10 @@ export function homeTitle(
   cityLabel?: string | null,
   region?: string | null,
 ): string {
-  if (brand.domain === RESPITE_CARE_DOMAIN && cityLabel) {
-    return `Respite Care in ${[cityLabel, region].filter(Boolean).join(", ")}`;
+  if (brand.domain === RESPITE_CARE_DOMAIN) {
+    return cityLabel
+      ? `Respite Care in ${[cityLabel, region].filter(Boolean).join(", ")}`
+      : "What Is Respite Care? A Family Caregiver Guide | RespiteCare.ai";
   }
   const name = brandTitleName(brand);
   const phrase =
@@ -133,9 +134,12 @@ export function homeTitle(
  * snippet lands in the 120–160 character range instead of reading like a stub.
  */
 export function homeDescription(
-  brand: Pick<Brand, "displayName" | "tagline">,
+  brand: Pick<Brand, "displayName" | "domain" | "tagline">,
   cityLabel?: string | null
 ): string {
+  if (brand.domain === RESPITE_CARE_DOMAIN) {
+    return "Respite care is short-term care that gives family caregivers a break. Learn where it takes place, how to plan a visit, and where to find local caregiver support.";
+  }
   const name = brandTitleName(brand);
   const base = collapseWhitespace(
     brand.tagline ||

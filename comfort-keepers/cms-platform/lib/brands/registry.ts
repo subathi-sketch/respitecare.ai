@@ -28,6 +28,7 @@ export type BlogListProps = {
   kindAlias: string;
   kindSlug: string;
   posts: BlogPostSummary[];
+  fallbackPosts?: BlogPostSummary[];
   /** All topics with at least one post on this brand — drives the filter UI. */
   availableTopics: TopicRef[];
   /** Slug of the topic currently filtering the list, or null when unfiltered. */
