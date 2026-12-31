@@ -163,11 +163,14 @@ export function LegalPage({
   body,
   updatedAt,
   fallbackNotice,
+  plain = false,
 }: {
   title: string;
   body: string | null;
   updatedAt: string | null;
   fallbackNotice: ReactNode;
+  /** Single left-aligned reading column with no banner. */
+  plain?: boolean;
 }) {
   const dateLabel = updatedAt
     ? new Date(updatedAt).toLocaleDateString("en-US", {
@@ -177,6 +180,24 @@ export function LegalPage({
     })
     : null;
   const normalized = body?.trim() ? normalizeLegalHtml(body) : null;
+
+  if (plain) {
+    return (
+      <main className="w-full bg-background py-12 md:py-16" data-policy-unpublished={normalized ? undefined : true}>
+        <Container size="lg" padX="lg">
+          <div className="mx-auto max-w-[46rem] text-text [overflow-wrap:anywhere]">
+            <h1 className="font-display text-3xl font-extrabold leading-tight md:text-4xl">{title}</h1>
+            {normalized && dateLabel && <p className="mt-3 text-text-muted">Effective date: {dateLabel}</p>}
+            {normalized ? (
+              <article className="legal-prose mt-8 leading-relaxed" dangerouslySetInnerHTML={{ __html: normalized }} />
+            ) : (
+              <div className="mt-8">{fallbackNotice}</div>
+            )}
+          </div>
+        </Container>
+      </main>
+    );
+  }
 
   return (
     <main className="w-full bg-background">
@@ -259,6 +280,7 @@ export function PrivacyTemplate({ brand, location }: BrandTemplateProps) {
       title="Privacy Policy"
       body={location?.privacyPolicyBodyHtml?.trim() || brand.legal.privacyBody}
       updatedAt={location?.privacyUpdatedAt || brand.legal.privacyUpdatedAt}
+      plain={brand.domain === RESPITE_CARE_DOMAIN}
       fallbackNotice={brand.domain === RESPITE_CARE_DOMAIN
         ? !location && process.env.NODE_ENV === "development"
           ? <RespiteCarePolicyDraft kind="privacy" />
@@ -274,6 +296,7 @@ export function TermsTemplate({ brand, location }: BrandTemplateProps) {
       title="Terms of Service"
       body={location?.termsBody?.trim() || brand.legal.termsBody}
       updatedAt={location?.termsLastUpdated || brand.legal.termsUpdatedAt}
+      plain={brand.domain === RESPITE_CARE_DOMAIN}
       fallbackNotice={brand.domain === RESPITE_CARE_DOMAIN
         ? !location && process.env.NODE_ENV === "development"
           ? <RespiteCarePolicyDraft kind="terms" />

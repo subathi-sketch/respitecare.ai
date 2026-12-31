@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     location: tenant.location,
     path: "/terms",
     title: "Terms of Service",
-    description: unpublished
-      ? `Contact ${brandName} with questions about its terms.`
+    description: tenant.brand.domain === RESPITE_CARE_DOMAIN
+      ? "Terms of Service for this respite care information site."
       : `Terms governing your use of ${brandName}, including the messaging program terms for SMS communications.`,
     noindex: unpublished,
   });

@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     location: tenant.location,
     path: "/privacy",
     title: "Privacy Policy",
-    description: unpublished
-      ? `Contact ${brandName} with privacy questions.`
+    description: tenant.brand.domain === RESPITE_CARE_DOMAIN
+      ? "Privacy Policy for this respite care information site."
       : `How ${brandName} collects, uses, and protects your information, including SMS and text-message data.`,
     noindex: unpublished,
   });
