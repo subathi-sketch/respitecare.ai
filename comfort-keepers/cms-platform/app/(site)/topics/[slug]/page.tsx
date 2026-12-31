@@ -93,7 +93,10 @@ export default async function TopicArchive({
   });
   // The benefits reference stays in the guides index, not in topic results.
   const posts = tenant.brand.domain === "respitecare.ai"
-    ? topicPosts.filter((post) => post.slug !== RESPITE_OPTIONAL_REFERENCE_SLUG)
+    ? topicPosts
+        .filter((post) => post.slug !== RESPITE_OPTIONAL_REFERENCE_SLUG)
+        // The family topic leads with the sibling conversation.
+        .sort((a, b) => Number(b.slug === "talking-with-siblings-about-sharing-the-load") - Number(a.slug === "talking-with-siblings-about-sharing-the-load"))
     : topicPosts;
 
   // With no published story, the topic has one landing page: the stories index.

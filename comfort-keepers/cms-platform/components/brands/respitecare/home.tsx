@@ -118,7 +118,7 @@ export async function RespiteCareHome({ brand }: BrandTemplateProps) {
           <dl className="mt-6 grid gap-4 lg:grid-cols-3">
             <div className="min-w-0 rounded-xl border border-[#dce8de] border-t-4 border-t-[#176447] bg-white p-5 sm:p-6">
               <dt className="font-display text-xl font-bold text-text">In-home respite care</dt>
-              <dd className="mt-3 leading-relaxed text-text-muted">Someone comes to your home for an agreed period. Ask which daily tasks they can help with and whether they can follow your family member’s usual routine.</dd>
+              <dd className="mt-3 leading-relaxed text-text-muted">Someone comes to your home for an agreed period. Ask who will come and when, which daily tasks they can help with and whether they can follow your family member’s usual routine.</dd>
             </div>
             <div className="min-w-0 rounded-xl border border-[#dce8de] border-t-4 border-t-[#176447] bg-white p-5 sm:p-6">
               <dt className="font-display text-xl font-bold text-text">Adult day programs</dt>
@@ -126,7 +126,7 @@ export async function RespiteCareHome({ brand }: BrandTemplateProps) {
             </div>
             <div className="min-w-0 rounded-xl border border-[#dce8de] border-t-4 border-t-[#176447] bg-white p-5 sm:p-6">
               <dt className="font-display text-xl font-bold text-text">Short stays</dt>
-              <dd className="mt-3 leading-relaxed text-text-muted">Your family member stays away from home overnight. Ask what to bring, how staff handle daily routines, and who will contact you if your family member needs extra support.</dd>
+              <dd className="mt-3 leading-relaxed text-text-muted">Your family member stays away from home overnight. Ask what to bring, who will be there at night, how staff handle daily routines, and who will contact you if your family member needs extra support.</dd>
             </div>
           </dl>
           <p className="mt-6 max-w-prose leading-relaxed text-text-muted">If lunch is usually at noon and the afternoon starts with a walk, ask, “What would lunchtime look like here? Could we still plan for a walk afterwards?”</p>

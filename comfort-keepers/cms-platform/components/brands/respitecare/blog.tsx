@@ -59,6 +59,16 @@ export function RespiteCareBlogList({
                <Link href="/#planning-respite" className={`${outlineActionClass} self-start`}>
                  See what to prepare for a respite care visit <span aria-hidden="true">&rarr;</span>
                </Link>
+               {kindAlias !== "caregivers" && !activeTopic && (
+                 <>
+                   <Link href="/#respite-options" className={`${outlineActionClass} self-start`}>
+                     Compare care settings <span aria-hidden="true">&rarr;</span>
+                   </Link>
+                   <Link href="/handbooks/talking-with-siblings-about-sharing-the-load" className={`${outlineActionClass} self-start`}>
+                     Ask family to cover a shift <span aria-hidden="true">&rarr;</span>
+                   </Link>
+                 </>
+               )}
             </Stack>
          </Container>
       </Surface>
@@ -122,7 +132,10 @@ export function RespiteCareBlogList({
         ) : (
           <section aria-labelledby="other-resources" className="space-y-4 rounded-2xl border border-[#dce8de] bg-[#f5f8f3] p-5 sm:p-8">
             <h2 id="other-resources" className="font-display text-2xl font-bold text-text">{kindAlias === "caregivers" && !activeTopic ? "Stories are coming soon" : "Explore other caregiver resources"}</h2>
-            {activeTopic && (
+            {kindAlias === "caregivers" && activeTopicSlug === "memory-care" && (
+              <p className="text-text-muted">There aren’t any caregiver stories about memory care here yet. You can read the guide to choosing respite care for someone with dementia.</p>
+            )}
+            {activeTopic && !(kindAlias === "caregivers" && activeTopicSlug === "memory-care") && (
               <p className="text-text-muted">There are no articles about {activeTopic.name.toLowerCase()} in this section yet. Try one of these published resources.</p>
             )}
             {kindAlias === "caregivers" && !activeTopic && (

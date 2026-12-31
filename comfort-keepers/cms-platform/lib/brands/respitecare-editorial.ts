@@ -54,6 +54,11 @@ const BURNOUT = "caregiver-burnout-signs-causes-recovery";
 const DEMENTIA = "choosing-the-right-respite-care-for-someone-with-dementia";
 const DEMENTIA_TITLE = "Choosing respite care for someone with dementia";
 
+const guideTitles: Record<string, string> = {
+  [DEMENTIA]: DEMENTIA_TITLE,
+  [MEDICARE_GUIDE_SLUG]: "When can Medicare cover respite care?",
+};
+
 const guideDescriptions: Record<string, string> = {
   [BURNOUT]: "When caregiving leaves you exhausted, it can be hard to work out what to ask for. Start with one part of the day you’d like help with.",
   [DEMENTIA]: "Questions to ask about familiar routines, staff training, and safety before arranging a respite visit.",
@@ -117,7 +122,7 @@ export function withRespiteCareSummaryEdits(cmsPost: BlogPostSummary): BlogPostS
   const post = {
     ...cmsPost,
     topics: publicTopics(cmsPost),
-    title: cmsPost.slug === DEMENTIA ? DEMENTIA_TITLE : cmsPost.title,
+    title: guideTitles[cmsPost.slug] ?? cmsPost.title,
   };
   if (post.slug !== SIBLINGS_GUIDE_SLUG) {
     const description = guideDescriptions[post.slug];
@@ -140,7 +145,7 @@ export function withRespiteCareEditorialEdits(cmsPost: BlogPostFull): BlogPostFu
   const post = {
     ...cmsPost,
     topics: publicTopics(cmsPost),
-    title: cmsPost.slug === DEMENTIA ? DEMENTIA_TITLE : cmsPost.title,
+    title: guideTitles[cmsPost.slug] ?? cmsPost.title,
   };
   if (post.slug === SIBLINGS_GUIDE_SLUG) {
     return {

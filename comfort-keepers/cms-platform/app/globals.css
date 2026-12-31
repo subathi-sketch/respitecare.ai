@@ -270,8 +270,10 @@ body {
   scrollbar-width: none;
   /* Firefox */
 }
-.respite-article :is(h2, h3)[id] {
-  scroll-margin-top: var(--respite-anchor-offset, 9rem);
+/* Keeps jump targets and keyboard focus clear of the sticky header. The
+   header replaces this fallback with its measured height. */
+html:has(.respite-article) {
+  scroll-padding-top: 9rem;
 }
 
 /* Room to write answers on a printed guide. */
