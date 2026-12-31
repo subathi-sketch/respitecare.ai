@@ -10,8 +10,6 @@ export async function generateMetadata(): Promise<Metadata> {
   const tenant = await resolveTenant();
   if (!tenant) return { title: "Not found", robots: "noindex,nofollow" };
   const brandName = brandTitleName(tenant.brand);
-  const unpublished = tenant.brand.domain === RESPITE_CARE_DOMAIN &&
-    !tenant.location?.privacyPolicyBodyHtml?.trim() && !tenant.brand.legal.privacyBody?.trim();
   return buildMetadata({
     brand: tenant.brand,
     location: tenant.location,
@@ -20,7 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tenant.brand.domain === RESPITE_CARE_DOMAIN
       ? "Privacy Policy for this respite care information site."
       : `How ${brandName} collects, uses, and protects your information, including SMS and text-message data.`,
-    noindex: unpublished,
   });
 }
 

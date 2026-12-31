@@ -237,37 +237,48 @@ export function LegalPage({
   );
 }
 
-function RespiteCarePolicyNotice() {
-  return <p>The site owner has not yet published the approved notice.</p>;
-}
-
-function RespiteCarePolicyDraft({ kind }: { kind: "privacy" | "terms" }) {
+/** Basic Respite Care text, shown until WordPress has its own policy text. */
+function RespiteCarePolicy({ kind }: { kind: "privacy" | "terms" }) {
+  const email = <a href="mailto:hello@respitecare.ai">hello@respitecare.ai</a>;
   return (
-    <article className="legal-prose mx-auto max-w-[46rem] text-text">
-      <p><strong>Draft for review.</strong> The site owner is reviewing this text before publication.</p>
+    <article className="legal-prose">
+      <p>Effective date: December 31, 2026</p>
       {kind === "privacy" ? (
         <>
-          <h2>What information you share</h2>
-          <p>When you email us or submit an enquiry through a form, you may provide your name, email address, phone number, ZIP code, and the details you choose to include. Please avoid sending medical records, insurance numbers, or other sensitive information through a general enquiry.</p>
-          <h2>How enquiries are handled</h2>
-          <p>We use your contact details and message to respond to your enquiry. If you contact a local office directly, that office handles your message and can explain its own privacy practices.</p>
-          <h2>Website hosting and embedded forms</h2>
-          <p>Website hosting and form providers may receive technical information when you use their services. An embedded form may send your information to the provider that runs it. Review any privacy notice shown with the form before you submit it.</p>
-          <h2>Privacy questions</h2>
-          <p>To ask about information you shared, request a correction, or ask about deletion, email <a href="mailto:hello@respitecare.ai">hello@respitecare.ai</a>. If you sent the information to a local office directly, contact that office.</p>
+          <p>This policy explains what information is handled when you use respitecare.ai.</p>
+          <h2>Information we collect</h2>
+          <p>You can read the site without an account, and it has no enquiry form. Our hosting provider and content system automatically receive technical information, such as your IP address, browser type, the page requested and the time.</p>
+          <p>If you email us, we receive your email address and whatever you write. Please do not send medical records or insurance numbers.</p>
+          <h2>How we use it</h2>
+          <p>We use technical information to run the site, keep it secure and fix faults. We use emails to answer you. We do not sell personal information or use it for advertising.</p>
+          <h2>Who receives it</h2>
+          <p>Service providers that host the site, deliver its content and handle our email process information for us. We may disclose information when the law requires it.</p>
+          <h2>Cookies and other websites</h2>
+          <p>The site does not use advertising or analytics cookies. It links to other organizations and lets you share guides on X or LinkedIn. Their privacy policies apply once you leave.</p>
+          <h2>Keeping and deleting information</h2>
+          <p>We keep information only as long as needed for these purposes and to meet legal duties. To ask what we hold about you, or to correct or delete it, email {email}.</p>
+          <h2>Children</h2>
+          <p>The site is meant for adults and does not knowingly collect information from children under 13.</p>
+          <h2>Changes and contact</h2>
+          <p>We will post any change here with a new effective date. Questions: {email}.</p>
         </>
       ) : (
         <>
-          <h2>Using RespiteCare.ai</h2>
-          <p>RespiteCare.ai provides general information for families exploring respite care, along with contact options for local offices. The guides can help you prepare questions for an office, care team, or benefits program.</p>
-          <h2>Enquiries and booking</h2>
-          <p>An enquiry is a request for information. Confirm coverage area, availability, prices, minimum visits, and service terms directly with the office before relying on any arrangement. Any booking and payment terms come from the provider you engage.</p>
-          <h2>Care and benefits information</h2>
-          <p>Talk with a qualified professional about care decisions, and confirm eligibility and coverage with the relevant program or insurer. If someone is in immediate danger, call your local emergency number.</p>
+          <p>These terms apply to respitecare.ai. By using the site you agree to them.</p>
+          <h2>What the site provides</h2>
+          <p>General information about respite care for family caregivers. The site does not provide care, arrange bookings or check eligibility for any program.</p>
+          <h2>Not professional advice</h2>
+          <p>The guides are not medical, legal, financial or benefits advice. Talk to a qualified professional about your situation. If anyone is in immediate danger, call 911 in the U.S. For mental health crisis support, call or text 988.</p>
+          <h2>Programs and benefits</h2>
+          <p>Coverage, eligibility, prices and availability change. Confirm them with the program, insurer or agency before relying on them.</p>
           <h2>Other websites</h2>
-          <p>We link to local offices and outside resources. The organization running each linked site is responsible for its services, content, and terms.</p>
-          <h2>Questions about the site</h2>
-          <p>Use our <Link href="/contact">contact page</Link> to ask about the site or report an error. See the <Link href="/privacy">Privacy Policy</Link> for information about enquiries and privacy.</p>
+          <p>We link to outside organizations for your convenience. We do not control their content or services.</p>
+          <h2>Using our content</h2>
+          <p>You may read, print and share links to the guides for personal use. Do not republish them commercially without written permission, or interfere with how the site works.</p>
+          <h2>Limits of responsibility</h2>
+          <p>The site is provided as it is, without a promise that it is complete, current or always available. To the extent the law allows, respitecare.ai is not liable for loss that results from relying on it.</p>
+          <h2>Changes and contact</h2>
+          <p>We will post any change here with a new effective date. Questions: {email}.</p>
         </>
       )}
     </article>
@@ -282,9 +293,7 @@ export function PrivacyTemplate({ brand, location }: BrandTemplateProps) {
       updatedAt={location?.privacyUpdatedAt || brand.legal.privacyUpdatedAt}
       plain={brand.domain === RESPITE_CARE_DOMAIN}
       fallbackNotice={brand.domain === RESPITE_CARE_DOMAIN
-        ? !location && process.env.NODE_ENV === "development"
-          ? <RespiteCarePolicyDraft kind="privacy" />
-          : <RespiteCarePolicyNotice />
+        ? <RespiteCarePolicy kind="privacy" />
         : "Privacy policy is being prepared. Please check back shortly."}
     />
   );
@@ -298,9 +307,7 @@ export function TermsTemplate({ brand, location }: BrandTemplateProps) {
       updatedAt={location?.termsLastUpdated || brand.legal.termsUpdatedAt}
       plain={brand.domain === RESPITE_CARE_DOMAIN}
       fallbackNotice={brand.domain === RESPITE_CARE_DOMAIN
-        ? !location && process.env.NODE_ENV === "development"
-          ? <RespiteCarePolicyDraft kind="terms" />
-          : <RespiteCarePolicyNotice />
+        ? <RespiteCarePolicy kind="terms" />
         : "Terms of service are being prepared. Please check back shortly."}
     />
   );
