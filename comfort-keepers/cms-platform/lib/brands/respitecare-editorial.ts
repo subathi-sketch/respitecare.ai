@@ -91,6 +91,8 @@ const dementiaBody = `
 <p>Can we meet the person who’ll visit?</p>
 <p>Who would come if that person were away?</p>`;
 
+const REVIEW_NOTE = "<p><em>General information, not medical or benefits advice. Not yet professionally reviewed.</em></p>";
+
 export const RESPITE_OPTIONAL_REFERENCE_SLUG = MEDICARE_GUIDE_SLUG;
 
 /**
@@ -154,7 +156,7 @@ export function withRespiteCareEditorialEdits(cmsPost: BlogPostFull): BlogPostFu
   if (!body) return post;
   return {
     ...post,
-    body,
+    body: `${REVIEW_NOTE}\n${body}`,
     // The CMS alt text for this photo reads as a sales line.
     heroImage: post.slug === DEMENTIA && post.heroImage
       ? { ...post.heroImage, altText: "Grandparents spending time with their granddaughter at home" }
