@@ -121,11 +121,17 @@ export function RespiteCareBlogList({
           </Grid>
         ) : (
           <section aria-labelledby="other-resources" className="space-y-4 rounded-2xl border border-[#dce8de] bg-[#f5f8f3] p-5 sm:p-8">
-            <h2 id="other-resources" className="font-display text-2xl font-bold text-text">Explore other caregiver resources</h2>
+            <h2 id="other-resources" className="font-display text-2xl font-bold text-text">{kindAlias === "caregivers" && !activeTopic ? "Stories are coming soon" : "Explore other caregiver resources"}</h2>
             {activeTopic && (
               <p className="text-text-muted">There are no articles about {activeTopic.name.toLowerCase()} in this section yet. Try one of these published resources.</p>
             )}
+            {kindAlias === "caregivers" && !activeTopic && (
+              <p className="text-text-muted">There are no caregiver stories to read yet. In the meantime, the care guides can help you plan a break.</p>
+            )}
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {kindAlias === "caregivers" && (
+                <li><Link href="/handbooks" className="block h-full rounded-xl border border-[#dce8de] bg-white p-4 font-bold text-[#176447] underline underline-offset-4">Browse the care guides</Link></li>
+              )}
               {activeTopicSlug === "memory-care" && (
                 <li><Link href="/handbooks/choosing-the-right-respite-care-for-someone-with-dementia" className="block rounded-xl bg-white p-4 font-semibold underline">Choosing respite care for someone with dementia</Link></li>
               )}
