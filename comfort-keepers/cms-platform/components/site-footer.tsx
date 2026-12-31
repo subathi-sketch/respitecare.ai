@@ -59,6 +59,7 @@ export function SiteFooter({
           <div className="flex flex-col gap-8 py-9 lg:flex-row lg:justify-between lg:gap-12">
             <div className="w-full min-w-0 space-y-2 lg:max-w-[28rem]">
               <Link href="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold">Respite care resources</Link>
+              <p className="mt-2 max-w-[24rem] leading-relaxed opacity-80">Guides for family caregivers on where respite care can take place and what to ask before a first visit.</p>
             </div>
             <div className="grid w-full min-w-0 grid-cols-1 gap-6 min-[360px]:grid-cols-2 lg:max-w-[32rem]">
               {sections.map((section) => (

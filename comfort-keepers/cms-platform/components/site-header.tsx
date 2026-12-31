@@ -35,7 +35,7 @@ export function SiteHeader({
                 </Link>
               ))}
             </nav>
-            <Link href="https://eldercare.acl.gov/home" className="inline-flex min-h-11 items-center justify-self-end rounded-full bg-[#176447] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#104b35]">
+            <Link href="/#find-help" className="inline-flex min-h-11 items-center justify-self-end rounded-full bg-[#176447] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#104b35]">
               Find local support
             </Link>
           </div>
