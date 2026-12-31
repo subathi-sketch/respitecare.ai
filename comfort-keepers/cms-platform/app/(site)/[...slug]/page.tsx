@@ -1,6 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { RESPITE_CARE_DOMAIN } from "@/lib/brands/respitecare";
-import { withRespiteCareEditorialEdits } from "@/lib/brands/respitecare-editorial";
+import { RESPITE_OPTIONAL_REFERENCE_SLUG, withRespiteCareEditorialEdits } from "@/lib/brands/respitecare-editorial";
 import type { Metadata } from "next";
 import { resolveTenant } from "@/lib/tenant/resolve-tenant";
 import { resolveKindAlias, templatesForBrand } from "@/lib/brands/registry";
@@ -23,7 +23,7 @@ function titleCase(s: string): string {
 
 import { buildMetadata, brandTitleName, titleMentionsBrand } from "@/lib/seo/metadata";
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }): Promise<Metadata> {
   const { slug } = await params;
   const tenant = await resolveTenant();
   if (!tenant) return { title: "Not found", robots: "noindex,nofollow" };
@@ -44,8 +44,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       location: tenant.location,
       path: `/${aliasSegment}`,
       // The layout template appends "| Brand".
-      title: titleCase(aliasSegment),
-      description,
+      title: tenant.brand.domain === RESPITE_CARE_DOMAIN ? (kindSlug === "guide" ? "Respite care guides" : "Caregiver stories") : titleCase(aliasSegment),
+      noindex: tenant.brand.domain === RESPITE_CARE_DOMAIN && Boolean((await searchParams).topic),
+      description: tenant.brand.domain === RESPITE_CARE_DOMAIN ? (kindSlug === "guide" ? "Compare respite settings and plan a first visit." : "Explore family perspectives on sharing care and planning a break.") : description,
     });
   }
 
@@ -108,21 +109,21 @@ export default async function CatchAll({
 
   if (slug.length === 1) {
     const { topic: activeTopicSlug } = await searchParams;
-    const [posts, topics] = await Promise.all([
+    const [allPosts, topics] = await Promise.all([
       getBlogPostsForBrand(tenant.brand.databaseId, {
         kindSlug,
         subdomain: tenant.subdomain,
-        topicSlug: activeTopicSlug,
+        topicSlug: tenant.brand.domain === RESPITE_CARE_DOMAIN ? undefined : activeTopicSlug,
       }),
       getTopicsForBrand(tenant.brand.databaseId, { subdomain: tenant.subdomain }),
     ]);
-    const fallbackPosts =
-      tenant.brand.domain === RESPITE_CARE_DOMAIN && activeTopicSlug && posts.length === 0
-        ? (await getBlogPostsForBrand(tenant.brand.databaseId, {
-            kindSlug,
-            subdomain: tenant.subdomain,
-          })).slice(0, 3)
-        : undefined;
+    const isRespite = tenant.brand.domain === RESPITE_CARE_DOMAIN;
+    const matches = new Set(allPosts.flatMap((post) => post.topics.map((topic) => topic.slug)));
+    const posts = isRespite && activeTopicSlug
+      ? allPosts.filter((post) => post.topics.some((topic) => topic.slug === activeTopicSlug))
+      : allPosts;
+    const fallbackPosts = isRespite && !posts.length && activeTopicSlug !== "memory-care"
+      ? allPosts.slice(0, 3) : undefined;
     const ListComp = templates?.BlogList ?? DefaultBlogList;
     return (
       <ListComp
@@ -132,7 +133,7 @@ export default async function CatchAll({
         kindSlug={kindSlug}
         posts={posts}
         fallbackPosts={fallbackPosts}
-        availableTopics={topics}
+        availableTopics={isRespite ? topics.filter((topic) => matches.has(topic.slug)) : topics}
         activeTopicSlug={activeTopicSlug ?? null}
       />
     );
@@ -193,7 +194,9 @@ export default async function CatchAll({
     (p) => p.databaseId !== post.databaseId && !sharingTopic.some((s) => s.databaseId === p.databaseId) && !sameKindFallback.some((s) => s.databaseId === p.databaseId)
   );
 
-  const related = [...sharingTopic, ...sameKindFallback, ...anyOtherFallback].slice(0, 3);
+  const related = [...sharingTopic, ...sameKindFallback, ...anyOtherFallback]
+    .filter((p) => tenant.brand.domain !== RESPITE_CARE_DOMAIN || p.slug !== RESPITE_OPTIONAL_REFERENCE_SLUG)
+    .slice(0, 3);
 
   const PostComp = templates?.BlogPost ?? DefaultBlogPost;
   return (

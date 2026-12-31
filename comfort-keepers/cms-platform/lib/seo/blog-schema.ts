@@ -13,24 +13,25 @@ export function buildBlogPostSchema(opts: {
   kindAlias: string;
 }): object {
   const { brand, post, pageUrl, kindAlias } = opts;
-  const orgId = `https://${brand.domain}/#organization`;
-  const websiteId = `https://${brand.domain}/#website`;
+  const isRespite = brand.domain === "respitecare.ai";
+  const orgId = isRespite ? `https://${brand.domain}#organization` : `https://${brand.domain}/#organization`;
+  const websiteId = isRespite ? `https://${brand.domain}#website` : `https://${brand.domain}/#website`;
   const webpageId = `${pageUrl}#webpage`;
   const articleId = `${pageUrl}#article`;
   const imageId = post.heroImage ? `${pageUrl}#image` : null;
 
   const graph: object[] = [
-    {
+    ...(isRespite ? [] : [{
       "@type": "Organization",
       "@id": orgId,
       name: brand.displayName,
       url: `https://${brand.domain}/`,
-    },
+    }]),
     {
       "@type": "WebSite",
       "@id": websiteId,
       url: `https://${brand.domain}/`,
-      name: brand.displayName,
+      name: isRespite ? "Respite care resources" : brand.displayName,
       publisher: { "@id": orgId },
     },
     {

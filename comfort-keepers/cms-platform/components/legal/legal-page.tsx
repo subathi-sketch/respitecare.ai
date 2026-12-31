@@ -217,12 +217,7 @@ export function LegalPage({
 }
 
 function RespiteCarePolicyNotice() {
-  return (
-    <>
-      This page is awaiting publication. For questions,{" "}
-      <Link href="/contact" className="text-primary underline underline-offset-4">contact RespiteCare.ai</Link>.
-    </>
-  );
+  return <p>The site owner has not yet published the approved notice.</p>;
 }
 
 function RespiteCarePolicyDraft({ kind }: { kind: "privacy" | "terms" }) {
@@ -276,7 +271,7 @@ export function PrivacyTemplate({ brand, location }: BrandTemplateProps) {
 export function TermsTemplate({ brand, location }: BrandTemplateProps) {
   return (
     <LegalPage
-      title={brand.domain === RESPITE_CARE_DOMAIN ? "Terms and Conditions" : "Terms of Service"}
+      title="Terms of Service"
       body={location?.termsBody?.trim() || brand.legal.termsBody}
       updatedAt={location?.termsLastUpdated || brand.legal.termsUpdatedAt}
       fallbackNotice={brand.domain === RESPITE_CARE_DOMAIN

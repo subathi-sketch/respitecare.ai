@@ -270,3 +270,6 @@ body {
   scrollbar-width: none;
   /* Firefox */
 }
+.respite-article :is(h2, h3)[id] {
+  scroll-margin-top: var(--respite-anchor-offset, 9rem);
+}

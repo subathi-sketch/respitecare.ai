@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
     location: tenant.location,
     path: "/about",
     // The layout template appends "| Brand", so the page title must not.
-    title: "About",
-    description: `Learn about ${brandName} — who we serve and how our in-home care approach helps older adults stay safe, comfortable, and independent at home.`,
+    title: tenant.brand.domain === "respitecare.ai" ? "About these guides" : "About",
+    description: tenant.brand.domain === "respitecare.ai" ? "Learn how to use the respite care guides, compare settings and prepare for a conversation with a local program." : `Learn about ${brandName} — who we serve and how our in-home care approach helps older adults stay safe, comfortable, and independent at home.`,
   });
 }
 

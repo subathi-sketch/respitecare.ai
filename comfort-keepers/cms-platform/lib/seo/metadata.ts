@@ -121,7 +121,7 @@ export function homeTitle(
   if (brand.domain === RESPITE_CARE_DOMAIN) {
     return cityLabel
       ? `Respite Care in ${[cityLabel, region].filter(Boolean).join(", ")}`
-      : "What Is Respite Care? A Family Caregiver Guide | RespiteCare.ai";
+      : "What is respite care? A guide for family caregivers";
   }
   const name = brandTitleName(brand);
   const phrase =
@@ -138,7 +138,7 @@ export function homeDescription(
   cityLabel?: string | null
 ): string {
   if (brand.domain === RESPITE_CARE_DOMAIN) {
-    return "Respite care is short-term care that gives family caregivers a break. Learn where it takes place, how to plan a visit, and where to find local caregiver support.";
+    return "Where can someone stay while you take a break from caregiving? Compare options at home and away, plan a visit and find local support in the U.S.";
   }
   const name = brandTitleName(brand);
   const base = collapseWhitespace(
@@ -193,17 +193,19 @@ export function buildMetadata(args: {
     ? `https://${brand.domain}${normalizedPath === "/" ? "" : normalizedPath}`
     : url;
 
-  const siteName = brandTitleName(brand);
-  const description = ensureDescription(brand, args.description);
+  const siteName = brand.domain === RESPITE_CARE_DOMAIN ? "Respite care resources" : brandTitleName(brand);
+  const description = brand.domain === RESPITE_CARE_DOMAIN
+    ? collapseWhitespace(args.description)
+    : ensureDescription(brand, args.description);
   // Open Graph and Twitter titles do not go through the layout's title
   // template, so compose the full title here.
-  const socialTitle = args.titleAbsolute
+  const socialTitle = args.titleAbsolute || brand.domain === RESPITE_CARE_DOMAIN
     ? title
     : `${title} | ${siteName}`;
 
   return {
     metadataBase: new URL(`https://${host}`),
-    title: args.titleAbsolute ? { absolute: title } : title,
+    title: args.titleAbsolute || brand.domain === RESPITE_CARE_DOMAIN ? { absolute: title } : title,
     description,
     applicationName: siteName,
     robots: noindex ? "noindex,follow" : "index,follow",
@@ -217,6 +219,7 @@ export function buildMetadata(args: {
       description,
       siteName,
       locale: "en_US",
+      ...(brand.domain === RESPITE_CARE_DOMAIN && { images: ["/assets/respite-stock-home-800.webp"] }),
     },
     twitter: {
       card: "summary_large_image",

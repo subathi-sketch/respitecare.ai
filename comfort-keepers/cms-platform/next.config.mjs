@@ -57,6 +57,11 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "respitecare-ai(?:-[a-z0-9-]+)?\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // Brand imagery in public/. Filenames are stable, not content-hashed,
         // so this is a month rather than immutable: replacing an image picks up
         // within the stale-while-revalidate window on the next visit.

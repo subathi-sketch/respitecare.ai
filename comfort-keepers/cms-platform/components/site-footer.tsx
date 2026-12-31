@@ -56,14 +56,9 @@ export function SiteFooter({
     return (
       <footer className="bg-[#251739] text-[#fcfaff]">
         <Container size="lg" padX="lg">
-          <div className="flex flex-wrap items-center justify-between gap-5 border-b border-[#5c4572] py-8">
-            <h2 className="font-display text-2xl font-bold">Questions about respite care?</h2>
-            <Link href="/contact" className="rounded-full bg-[#e4f5eb] px-5 py-2.5 text-sm font-bold text-[#154d38] hover:bg-white">Find contact options</Link>
-          </div>
           <div className="flex flex-col gap-8 py-9 lg:flex-row lg:justify-between lg:gap-12">
             <div className="w-full min-w-0 space-y-2 lg:max-w-[28rem]">
-              <Link href="/" className="font-display text-xl font-bold">{brand.displayName}{location && ` · ${location.addressLocality || location.city.split(",")[0]}`}</Link>
-              {brand.tagline && <p className="text-sm leading-relaxed text-[#e6daef]" style={{ maxWidth: "42ch" }}>{brand.tagline}</p>}
+              <Link href="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold">Respite care resources</Link>
             </div>
             <div className="grid w-full min-w-0 grid-cols-1 gap-6 min-[360px]:grid-cols-2 lg:max-w-[32rem]">
               {sections.map((section) => (
@@ -71,7 +66,7 @@ export function SiteFooter({
                   <h3 className="font-semibold">{section.label}</h3>
                   <ul className="mt-3 space-y-2">
                     {section.links.map((link) => (
-                      <li key={link.href}><Link href={link.href} target={"target" in link ? link.target : undefined} className="text-sm text-[#e6daef] hover:text-white hover:underline underline-offset-4">{link.label}</Link></li>
+                      <li key={link.href}><Link href={link.href} target={"target" in link ? link.target : undefined} className="inline-flex min-h-11 items-center text-sm text-[#e6daef] hover:text-white hover:underline underline-offset-4">{link.label}</Link></li>
                     ))}
                   </ul>
                 </nav>

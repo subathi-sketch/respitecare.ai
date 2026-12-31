@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { resolveTenant } from "@/lib/tenant/resolve-tenant";
 import { canonicalAliasForKind, kindRoutesForBrand } from "@/lib/brands/routes";
@@ -16,8 +16,35 @@ import {
 } from "@/components/primitives";
 import { BlogPostCard } from "@/components/blog/blog-post-card";
 import { buildMetadata, brandTitleName } from "@/lib/seo/metadata";
+import { RESPITE_OPTIONAL_REFERENCE_SLUG } from "@/lib/brands/respitecare-editorial";
 
 type Params = { slug: string };
+
+const topicIntroductions: Record<string, string> = {
+  "memory-care": "Ask how the person helping would respond if your family member felt unsettled.",
+  "family-caregivers": "Which tasks could someone else take on? Start by choosing one day you need covered.",
+  "respite-care": "Compare a visit at home with a day program or an overnight stay.",
+  "caregiver-stories": "Read how one caregiver made room for a weekly choir rehearsal.",
+};
+
+const topicHeadings: Record<string, string> = {
+  "memory-care": "Memory care",
+  "family-caregivers": "Family caregivers",
+  "respite-care": "Respite care options",
+  "caregiver-stories": "Caregiver stories",
+};
+
+const topicNextSteps: Record<string, { label: string; href: string }> = {
+  "memory-care": { label: "Choosing respite care for someone with dementia", href: "/handbooks/choosing-the-right-respite-care-for-someone-with-dementia" },
+  "family-caregivers": { label: "How to divide tasks with siblings", href: "/handbooks/talking-with-siblings-about-sharing-the-load" },
+  "respite-care": { label: "Compare care settings", href: "/#respite-options" },
+};
+
+function findTopic(topics: { slug: string; name: string }[], slug: string, domain: string) {
+  const topic = topics.find((entry) => entry.slug === slug);
+  if (topic || domain !== "respitecare.ai" || slug !== "caregiver-stories") return topic;
+  return { slug, name: "Caregiver stories" };
+}
 
 export async function generateMetadata({
   params,
@@ -31,7 +58,7 @@ export async function generateMetadata({
   const topics = await getTopicsForBrand(tenant.brand.databaseId, {
     subdomain: tenant.subdomain,
   });
-  const topic = topics.find((t) => t.slug === slug);
+  const topic = findTopic(topics, slug, tenant.brand.domain);
   if (!topic) return { title: "Topic not found", robots: "noindex,nofollow" };
 
   const brandName = brandTitleName(tenant.brand);
@@ -41,7 +68,7 @@ export async function generateMetadata({
     path: `/topics/${slug}`,
     // The layout template appends the brand once.
     title: topic.name,
-    description: `Practical articles on ${topic.name.toLowerCase()} for families: guides, caregiver stories and expert advice from ${brandName}.`,
+    description: tenant.brand.domain === "respitecare.ai" ? topicIntroductions[slug] || `Respite care resources about ${topic.name.toLowerCase()}.` : `Practical articles on ${topic.name.toLowerCase()} for families: guides, caregiver stories and expert advice from ${brandName}.`,
   });
 }
 
@@ -57,13 +84,22 @@ export default async function TopicArchive({
   const topics = await getTopicsForBrand(tenant.brand.databaseId, {
     subdomain: tenant.subdomain,
   });
-  const topic = topics.find((t) => t.slug === slug);
+  const topic = findTopic(topics, slug, tenant.brand.domain);
   if (!topic) notFound();
 
-  const posts = await getBlogPostsForBrand(tenant.brand.databaseId, {
+  const topicPosts = await getBlogPostsForBrand(tenant.brand.databaseId, {
     subdomain: tenant.subdomain,
     topicSlug: slug,
   });
+  // The benefits reference stays in the guides index, not in topic results.
+  const posts = tenant.brand.domain === "respitecare.ai"
+    ? topicPosts.filter((post) => post.slug !== RESPITE_OPTIONAL_REFERENCE_SLUG)
+    : topicPosts;
+
+  // With no published story, the topic has one landing page: the stories index.
+  if (tenant.brand.domain === "respitecare.ai" && slug === "caregiver-stories" && !posts.length) {
+    redirect("/caregivers");
+  }
 
   // Each post links into the canonical kind-aliased URL for its post_kind on
   // this brand (the first alias listed in KIND_ROUTES).
@@ -89,8 +125,12 @@ export default async function TopicArchive({
                 Topic
               </Text>
               <Heading level={1} size="xl" weight="bold">
-                {topic.name}
+                {(tenant.brand.domain === "respitecare.ai" && topicHeadings[slug]) || topic.name}
               </Heading>
+              {tenant.brand.domain === "respitecare.ai" && topicIntroductions[slug] && <p className="max-w-prose leading-relaxed">{topicIntroductions[slug]}</p>}
+              {tenant.brand.domain === "respitecare.ai" && topicNextSteps[slug] && (
+                <a href={topicNextSteps[slug].href} className="inline-flex min-h-11 items-center self-start font-bold text-[#176447] underline underline-offset-4">{topicNextSteps[slug].label}</a>
+              )}
               <Text size="lg" color="muted">
                 {posts.length} {posts.length === 1 ? "article" : "articles"}
               </Text>

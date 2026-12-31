@@ -1,4 +1,3 @@
-import { withRespiteCareSummaryEdits } from "@/lib/brands/respitecare-editorial";
 import Link from "next/link";
 import {
   Surface,
@@ -21,6 +20,7 @@ import { buildBlogPostSchema } from "@/lib/seo/blog-schema";
 import { extractToc } from "@/lib/blog/toc";
 import { canonicalAliasForKind } from "@/lib/brands/routes";
 import type { BlogListProps, BlogPostProps } from "@/lib/brands/registry";
+import { RESPITE_OPTIONAL_REFERENCE_SLUG } from "@/lib/brands/respitecare-editorial";
 
 /** Renders the brand-specific magazine-style listing for Respite Care. */
 export function RespiteCareBlogList({
@@ -35,8 +35,8 @@ export function RespiteCareBlogList({
     ? availableTopics.find((t) => t.slug === activeTopicSlug) ?? null
     : null;
     
-  const posts = cmsPosts.map(withRespiteCareSummaryEdits);
-  const [featured, ...others] = posts;
+  const posts = [...cmsPosts].sort((a, b) =>
+    Number(a.slug === RESPITE_OPTIONAL_REFERENCE_SLUG) - Number(b.slug === RESPITE_OPTIONAL_REFERENCE_SLUG));
 
   const Wrapper = embedded ? "section" : "main";
 
@@ -46,15 +46,14 @@ export function RespiteCareBlogList({
       <Surface variant="muted" pad="2xl" className="border-b bg-white">
          <Container size="lg" padX="lg">
             <Stack direction="column" gap="md" className="max-w-[48rem]">
-               <Text size="xs" color="primary" weight="bold" className="uppercase tracking-[0.2em]">Respite Insights</Text>
                <Heading level={embedded ? 2 : 1} size="display" weight="bold">
-                  {activeTopic ? activeTopic.name : kindAlias === "handbooks" ? "Respite care guides" : "Family caregiver stories"}
+                  {activeTopic ? activeTopic.name : kindAlias === "handbooks" ? "What do you need help with?" : "Caregiver stories"}
                </Heading>
                <Text size="lg" color="muted" className="leading-relaxed">
                   {activeTopic 
-                    ? `Deep dives and practical advice regarding ${activeTopic.name.toLowerCase()}.`
+                    ? `Resources about ${activeTopic.name.toLowerCase()}.`
                     : kindAlias === "handbooks"
-                      ? "Compare respite care options and prepare questions about visit length, daily support, and costs before you contact a program."
+                      ? "Plan a first visit, compare care options or ask someone in your family to cover a shift."
                       : "Read about how families share caregiving responsibilities and make time for a break."}
                </Text>
                <Link href="/#planning-respite" className={`${outlineActionClass} self-start`}>
@@ -88,75 +87,11 @@ export function RespiteCareBlogList({
         </Container>
       </nav>
 
-      {/* Enhanced Magazine Hero: 100% Match for the "Modern POS" floating card UI. */}
-      {featured && !activeTopicSlug && (
-        <section className="py-2xl relative overflow-hidden">
-          {/* Geometric Tech Background Pattern */}
-          <div className="absolute inset-0 opacity-[0.05] pointer-events-none" 
-               style={{ backgroundImage: 'linear-gradient(30deg, #3b82f6 12%, transparent 12.5%, transparent 87%, #3b82f6 87.5%, #3b82f6), linear-gradient(150deg, #3b82f6 12%, transparent 12.5%, transparent 87%, #3b82f6 87.5%, #3b82f6), linear-gradient(30deg, #3b82f6 12%, transparent 12.5%, transparent 87%, #3b82f6 87.5%, #3b82f6), linear-gradient(150deg, #3b82f6 12%, transparent 12.5%, transparent 87%, #3b82f6 87.5%, #3b82f6), linear-gradient(60deg, #3b82f6 25%, transparent 25.5%, transparent 75%, #3b82f6 75.5%, #3b82f6), linear-gradient(60deg, #3b82f6 25%, transparent 25.5%, transparent 75%, #3b82f6 75.5%, #3b82f6)', backgroundSize: '80px 140px' }} />
-          
-          <Container size="lg" padX="lg" className="relative z-10">
-            <Link href={`/${kindAlias}/${featured.slug}`} className="group block">
-              <Surface variant="default" pad="xl" radius="2xl" className="bg-white shadow-[0_40px_100px_-20px_rgba(0,0,0,0.08)] border border-slate-100 hover:shadow-[0_60px_120px_-20px_rgba(0,0,0,0.12)] transition-all duration-500 overflow-hidden">
-                <div className="flex flex-col lg:flex-row gap-2xl items-center">
-                  
-                  {/* Left Side: Image Card */}
-                  <div className="flex-1 w-full lg:w-1/2">
-                    <div className="aspect-[16/10] rounded-3xl overflow-hidden shadow-2xl bg-muted relative border border-slate-100">
-                      {featured.heroImage?.sourceUrl && (
-                        <img loading={embedded ? "lazy" : "eager"} decoding="async"
-                          src={featured.heroImage.sourceUrl} 
-                          alt="" 
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
-                        />
-                      )}
-                      <div className="absolute top-6 left-6">
-                         <div className="bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
-                            <Text size="xs" weight="bold" color="primary" className="uppercase tracking-widest">Guide</Text>
-                         </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Side: Typography matching target UI */}
-                  <Stack direction="column" gap="lg" className="w-full lg:w-1/2 justify-center lg:pl-xl">
-                    <Stack direction="row" gap="sm" align="center">
-                      <div className="bg-blue-600 px-3 py-1 rounded-full">
-                        <Text size="xs" weight="bold" className="text-white">News!</Text>
-                      </div>
-                      <div className="bg-slate-100 px-3 py-1 rounded-full">
-                        <Text size="xs" weight="bold" color="muted" style={{ color: "var(--brand-muted-text-strong)" }}>
-                          {featured.readTimeMinutes} mins read
-                        </Text>
-                      </div>
-                    </Stack>
-
-                    <Heading level={embedded ? 3 : 2} size="xl" weight="bold" className="leading-[1.1] text-slate-900 tracking-tight">
-                      {featured.title}
-                    </Heading>
-                    
-                    <Text size="md" color="muted" className="line-clamp-3 leading-relaxed text-slate-500 font-medium">
-                      {featured.dek}
-                    </Text>
-                    
-                    <div className="flex items-center gap-2 text-blue-600 font-extrabold group-hover:gap-4 transition-all duration-300">
-                      <Text size="md">Read More</Text>
-                      <Icon name="ArrowRight" size="sm" />
-                    </div>
-                  </Stack>
-
-                </div>
-              </Surface>
-            </Link>
-          </Container>
-        </section>
-      )}
-
       {/* Content Feed: A 3-column card grid highlighting readability and visual breathing room. */}
       <Container size="lg" padX="lg" className="py-2xl">
         {posts.length > 0 ? (
           <Grid columns="3" gap="xl">
-            {(activeTopicSlug ? posts : others).map((p) => (
+            {posts.map((p) => (
               <Link key={p.databaseId} href={`/${kindAlias}/${p.slug}`} className="group block h-full">
                 <Stack direction="column" gap="lg" className="h-full">
                   <div className="aspect-[4/3] rounded-[2rem] overflow-hidden bg-white relative border shadow-sm group-hover:shadow-md transition-shadow">
@@ -166,10 +101,10 @@ export function RespiteCareBlogList({
                   </div>
                   <Stack direction="column" gap="sm" className="flex-1">
                     <Stack direction="row" gap="xs" align="center" wrap>
-                      <Text size="xs" color="primary" weight="bold" className="uppercase tracking-widest">
+                      {p.readTimeMinutes ? <><Text size="xs" color="primary" weight="bold" className="uppercase tracking-widest">
                         {p.readTimeMinutes} min read
                       </Text>
-                      <Text size="xs" color="muted">•</Text>
+                      <Text size="xs" color="muted">•</Text></> : null}
                       <Text size="xs" color="muted">{p.date ? new Date(p.date).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}</Text>
                     </Stack>
                     <Heading level={embedded ? 3 : 2} size="md" weight="bold" className="group-hover:text-primary transition-colors line-clamp-2 leading-snug">
@@ -191,7 +126,10 @@ export function RespiteCareBlogList({
               <p className="text-text-muted">There are no articles about {activeTopic.name.toLowerCase()} in this section yet. Try one of these published resources.</p>
             )}
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {fallbackPosts.map(withRespiteCareSummaryEdits).map((post) => (
+              {activeTopicSlug === "memory-care" && (
+                <li><Link href="/handbooks/choosing-the-right-respite-care-for-someone-with-dementia" className="block rounded-xl bg-white p-4 font-semibold underline">Choosing respite care for someone with dementia</Link></li>
+              )}
+              {fallbackPosts.map((post) => (
                 <li key={post.databaseId}>
                   <Link href={`/${kindAlias}/${post.slug}`} className="block h-full rounded-xl border border-[#dce8de] bg-white p-4 hover:border-[#176447]">
                     <span className="font-bold text-[#176447] underline underline-offset-4">{post.title}</span>
@@ -259,7 +197,7 @@ export function RespiteCareBlogPost({
 
               {/* Right Side: Article Metadata & Title */}
               <Stack direction="column" gap="lg" className="w-full lg:w-1/2 justify-center lg:pl-xl text-left">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
                    <TopicChips topics={post.topics} size="sm" />
                 </div>
 
@@ -294,7 +232,12 @@ export function RespiteCareBlogPost({
           
           {/* Main Narrative (Left/Center) */}
           <Stack direction="column" gap="2xl" className="min-w-0">
-            <div className="prose-blog" dangerouslySetInnerHTML={{ __html: bodyWithIds || "" }} />
+            {toc.length > 0 && (
+              <div className="rounded-xl border border-slate-200 p-5 lg:hidden [&_a]:flex [&_a]:min-h-11 [&_a]:items-center">
+                <TableOfContents toc={toc} />
+              </div>
+            )}
+            <div className="prose-blog respite-article" dangerouslySetInnerHTML={{ __html: bodyWithIds || "" }} />
             
             <div className="mt-xl">
                <FaqAccordion faqs={post.faqs} />
@@ -315,24 +258,24 @@ export function RespiteCareBlogPost({
                          )}
                          <Stack direction="column" className="gap-0">
                             <Text size="sm" weight="bold" className="text-slate-900">{post.author.name}</Text>
-                            <Text size="xs" color="muted" style={{ color: "var(--brand-muted-text-strong)" }}>Expert Contributor</Text>
+                            <Text size="xs" color="muted" style={{ color: "var(--brand-muted-text-strong)" }}>Contributor</Text>
                          </Stack>
                       </div>
                       <Text size="xs" className="leading-relaxed text-slate-500 line-clamp-3">
-                         {post.author.bio || "Leading the way in compassionate care and family support strategies."}
+                         {post.author.bio}
                       </Text>
                    </Stack>
                 </Surface>
               )}
 
               {/* Enhanced Table of Contents Card */}
-              <Surface variant="default" pad="lg" radius="xl" className="bg-white border border-slate-100 shadow-sm">
+              <Surface variant="default" pad="lg" radius="xl" className="hidden lg:block bg-white border border-slate-100 shadow-sm [&_a]:flex [&_a]:min-h-11 [&_a]:items-center">
                  <Text size="sm" weight="bold" className="mb-4 block uppercase tracking-widest text-primary">In This Article</Text>
                  <TableOfContents toc={toc} />
               </Surface>
 
               {/* Minimalist Share Card */}
-              <Surface variant="default" pad="lg" radius="xl" className="bg-white border border-slate-100 shadow-sm">
+              <Surface variant="default" pad="lg" radius="xl" className="bg-white border border-slate-100 shadow-sm [&_a]:min-h-11 [&_button]:min-h-11">
                  <Text size="sm" weight="bold" className="mb-4 block uppercase tracking-widest text-muted">Spread the Word</Text>
                  <ShareButtons title={post.title} url={pageUrl} />
               </Surface>
@@ -349,17 +292,9 @@ export function RespiteCareBlogPost({
             <Stack direction="column" gap="xl">
               <div className="flex justify-between items-end mb-8">
                  <Stack direction="column" gap="xs">
-                    <Heading level={2} size="xl" weight="bold" className="text-slate-900">Our Recent Articles</Heading>
-                    <Text size="sm" color="muted">Stay Informed with Our Latest Insights</Text>
+                    <Heading level={2} size="xl" weight="bold" className="text-slate-900">Related reading</Heading>
                  </Stack>
-                 <div className="flex gap-3">
-                    <span aria-hidden="true" className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors text-slate-400">
-                       <Icon name="ArrowLeft" size="sm" />
-                    </span>
-                    <span aria-hidden="true" className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors text-slate-400">
-                       <Icon name="ArrowRight" size="sm" />
-                    </span>
-                 </div>
+
               </div>
 
               <Grid columns="3" gap="xl">
@@ -371,7 +306,7 @@ export function RespiteCareBlogPost({
                       </div>
                       <Stack direction="column" gap="sm" className="flex-1">
                         <div className="flex justify-between items-center mb-1">
-                           <Text size="xs" weight="bold" color="primary" className="font-semibold uppercase tracking-wider">{p.author?.name || "Editorial"}</Text>
+                           <Text size="xs" weight="bold" color="primary" className="font-semibold uppercase tracking-wider">{p.kindSlug === "story" ? "Story" : "Guide"}</Text>
                            <Text size="xs" color="muted" className="font-medium">{p.date ? new Date(p.date).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' }) : ""}</Text>
                         </div>
                         <Heading level={3} size="md" weight="bold" className="group-hover:text-primary transition-colors line-clamp-2 leading-snug text-slate-900">

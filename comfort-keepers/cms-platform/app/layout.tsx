@@ -47,6 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
+  if (brand.domain === "respitecare.ai") return { title: "Respite care resources", icons: { icon: "/assets/respite-resources.svg" } };
+
   const brandName = brandTitleName(brand);
 
   return {

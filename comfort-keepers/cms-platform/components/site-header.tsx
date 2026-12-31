@@ -1,3 +1,4 @@
+import { RespiteHeader } from "./respite-header";
 import Link from "next/link";
 import type { Brand } from "@/lib/tenant/resolve-brand";
 import type { Location } from "@/lib/wp/location-loader";
@@ -18,36 +19,28 @@ export function SiteHeader({
   const cityLabel = location?.addressLocality || location?.city.split(",")[0];
   if (brand.domain === RESPITE_CARE_DOMAIN) {
     const links = [
-      { label: "About", href: "/about" },
       { label: "Care guides", href: "/handbooks" },
       ...items.filter((item) => !["/about", "/handbooks", "/caregivers", "/contact"].includes(item.url))
         .map((item) => ({ label: item.label, href: item.url, target: item.target })),
     ];
     return (
-      <header className="sticky top-0 z-50 border-b border-[#dfd4ef] bg-[#fcfaff] text-[#251739]">
+      <RespiteHeader>
         <Container size="lg" padX="lg">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8">
-            <Link href="/" aria-label={`${brand.displayName} home`} className="flex min-w-0 items-center gap-3 py-3">
-              {brand.logo ? (
-                <img src={logoSrc(brand.logo)} alt={brand.displayName} width={320} height={80} className="h-10 w-auto max-w-[145px] object-contain sm:h-12 sm:max-w-[190px]" />
-              ) : (
-                <span className="font-display text-lg font-bold">{brand.displayName}</span>
-              )}
-              {cityLabel && <span className="truncate text-xs font-semibold text-[#176447]">{cityLabel}</span>}
-            </Link>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-2 md:py-3 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8">
+            <Link href="/" className="inline-flex min-h-11 items-center font-display text-lg font-bold text-[#104b35]">Respite care resources</Link>
             <nav aria-label="Main navigation" className="order-3 col-span-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#dfd4ef] py-2.5 md:order-none md:col-span-1 md:justify-center md:border-0 md:py-0">
               {links.map((link) => (
-                <Link key={link.href} href={link.href} target={"target" in link ? link.target : undefined} className="text-sm font-semibold text-[#443153] hover:text-[#6129b8] hover:underline underline-offset-4">
+                <Link key={link.href} href={link.href} target={"target" in link ? link.target : undefined} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#443153] hover:text-[#6129b8] hover:underline underline-offset-4">
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <Link href="/contact" className="justify-self-end rounded-full bg-[#176447] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#104b35]">
-              Get in Touch
+            <Link href="https://eldercare.acl.gov/home" className="inline-flex min-h-11 items-center justify-self-end rounded-full bg-[#176447] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#104b35]">
+              Find local support
             </Link>
           </div>
         </Container>
-      </header>
+      </RespiteHeader>
     );
   }
   const contactHref = location

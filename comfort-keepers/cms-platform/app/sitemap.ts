@@ -13,13 +13,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const hdrs = await headers();
   const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "";
   const proto = hdrs.get("x-forwarded-proto") || "https";
-  const base = host ? `${proto}://${host.split(":")[0]}` : "";
+  const requestBase = host ? `${proto}://${host.split(":")[0]}` : "";
 
   const tenant = await resolveTenant();
-  if (!tenant || !base) return [];
+  if (!tenant || !requestBase) return [];
 
   const { brand, subdomain } = tenant;
   const isRespiteCare = brand.domain === RESPITE_CARE_DOMAIN;
+  const base = isRespiteCare ? `https://${brand.domain}` : requestBase;
   const now = isRespiteCare ? undefined : new Date();
 
   // Parallel fetching for efficiency

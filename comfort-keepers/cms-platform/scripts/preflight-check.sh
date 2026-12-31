@@ -437,6 +437,9 @@ for brand in $BRANDS; do
     if [ "$code" != "200" ] || ! grep -qF 'href="tel:+18006771116"' "$BODY"; then
       fail "$brand/contact  missing Eldercare Locator phone link"
     fi
+    if ! grep -qF 'href="https://eldercare.acl.gov/home"' "$BODY"; then
+      fail "$brand/contact  missing Eldercare Locator directory link"
+    fi
   else
     check_contact_form_present "$brand"
   fi

@@ -1,3 +1,4 @@
+import { withRespiteCareSummaryEdits } from "@/lib/brands/respitecare-editorial";
 import { gql } from "./client";
 import { GET_BLOG_POSTS_BY_BRAND, GET_BLOG_POST_BY_SLUG } from "./queries/blog";
 import { BRAND_TO_BLOG_BRAND_TERM } from "./brand-term-map";
@@ -191,7 +192,10 @@ export async function getBlogPostsForBrand(
     if (!conn.pageInfo.hasNextPage) break;
     after = conn.pageInfo.endCursor;
   }
-  return all.filter((p) => {
+  const visible = brandId === 803
+    ? all.filter((p) => p.slug !== "the-wednesday-i-went-back-to-the-choir").map(withRespiteCareSummaryEdits)
+    : all;
+  return visible.filter((p) => {
     if (options.kindSlug && p.kindSlug !== options.kindSlug) return false;
     if (!matchesLocationScope(p, options.subdomain, options.strictLocation)) return false;
     if (options.topicSlug && !p.topics.some((t) => t.slug === options.topicSlug)) {
@@ -221,6 +225,7 @@ export async function getBlogPostBySlug(
   slug: string,
   options: { kindSlug?: string; subdomain?: string | null } = {}
 ): Promise<BlogPostFull | null> {
+  if (brandId === 803 && slug === "the-wednesday-i-went-back-to-the-choir") return null;
   const data = await gql<{ blogPost: any }>(
     GET_BLOG_POST_BY_SLUG,
     { slug },

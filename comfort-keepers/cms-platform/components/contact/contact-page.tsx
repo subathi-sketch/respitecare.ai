@@ -31,51 +31,26 @@ export function ContactTemplate({ brand, location }: BrandTemplateProps) {
   const hasContactDetails = phone || email || address || (showOfflineNotice && brand.sms.offlineFlow);
 
   if (isRespiteCare) {
-    const fieldClass = "mt-1 block min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 text-text";
-
     return (
-      <main className="bg-surface-muted">
+      <main className="bg-surface-muted py-12 md:py-20">
         <Container size="lg" padX="lg">
-          <div className="grid items-start gap-8 py-12 md:grid-cols-2 md:py-20">
-            <div className="space-y-4">
-              <h1 className="font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">Contact and support</h1>
-              <p className="max-w-[34rem] text-lg leading-relaxed text-text-muted">
-                For help finding local services for older adults and family caregivers, contact the federal Eldercare Locator.
-              </p>
-              <section className="mt-6 space-y-4 rounded-2xl border border-border bg-white p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-text">Eldercare Locator</h2>
-                <p className="text-text-muted">A public service of the U.S. Administration for Community Living.</p>
-                <a href="tel:+18006771116" className="inline-flex min-h-12 items-center rounded-full bg-[#176447] px-5 py-3 font-bold text-white hover:bg-[#104b35]">Call 1-800-677-1116</a>
-              </section>
+          <section className="max-w-prose space-y-5 rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <h1 className="font-display text-3xl font-bold text-text">Find local caregiver support in the U.S.</h1>
+            <p className="leading-relaxed text-text-muted">Visit the Eldercare Locator to look for services near you, or call 1-800-677-1116. Ask which programs serve your ZIP code. It is a public service of the U.S. Administration for Community Living.</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="https://eldercare.acl.gov/home" className="inline-flex min-h-11 items-center rounded-lg bg-[#176447] px-4 font-semibold text-white">Visit the Eldercare Locator</a>
+              <a href="tel:+18006771116" className="inline-flex min-h-11 items-center rounded-lg border border-[#176447] px-4 font-semibold text-[#176447]">Call the Eldercare Locator at 1-800-677-1116</a>
             </div>
-            <section aria-labelledby="respite-contact-form-title" className="min-w-0 space-y-4 rounded-2xl border border-border bg-white p-6 sm:p-8">
-              <h2 id="respite-contact-form-title" className="font-display text-2xl font-bold text-text">Send a message</h2>
-              {embed ? (
-                <FormEmbed html={embed} />
-              ) : (
-                <form aria-labelledby="respite-contact-form-title" aria-describedby="respite-contact-form-status">
-                  <p id="respite-contact-form-status" className="mb-4 text-sm text-text-muted">Sending is currently unavailable. For help finding local caregiver services, call the Eldercare Locator.</p>
-                  <fieldset className="space-y-4">
-                    <label className="block text-sm font-semibold text-text">
-                      Name
-                      <input name="name" autoComplete="name" required className={fieldClass} />
-                    </label>
-                    <label className="block text-sm font-semibold text-text">
-                      Email address
-                      <input name="email" type="email" autoComplete="email" required className={fieldClass} />
-                    </label>
-                    <label className="block text-sm font-semibold text-text">
-                      Message
-                      <textarea name="message" rows={4} required className={fieldClass} />
-                    </label>
-                    <button type="submit" disabled className="min-h-11 rounded-lg bg-[#176447] px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
-                      Send enquiry
-                    </button>
-                  </fieldset>
-                </form>
-              )}
-            </section>
-          </div>
+          </section>
+          <section className="mt-6 max-w-prose space-y-3 rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-bold text-text">Questions to ask a program</h2>
+            <ul className="list-disc space-y-2 pl-5 leading-relaxed text-text-muted">
+              <li>Do you serve my ZIP code on the dates I need?</li>
+              <li>Can we meet the person who’ll be helping before the first visit?</li>
+              <li>What happens if plans change?</li>
+            </ul>
+            <a href="/#planning-respite" className="inline-flex min-h-11 items-center font-bold text-[#176447] underline underline-offset-4">Read the visit checklist</a>
+          </section>
         </Container>
       </main>
     );
