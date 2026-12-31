@@ -55,7 +55,7 @@ const DEMENTIA = "choosing-the-right-respite-care-for-someone-with-dementia";
 const DEMENTIA_TITLE = "Choosing respite care for someone with dementia";
 
 const guideDescriptions: Record<string, string> = {
-  [BURNOUT]: "When caregiving feels overwhelming, identify a difficult part of the week and ask for a specific break.",
+  [BURNOUT]: "When caregiving leaves you exhausted, it can be hard to work out what to ask for. Start with one part of the day you’d like help with.",
   [DEMENTIA]: "Questions to ask about familiar routines, staff training, and safety before arranging a respite visit.",
   [MEDICARE_GUIDE_SLUG]: COVERAGE_OVERVIEW,
 };
@@ -69,16 +69,19 @@ const burnoutFaqs = [
 ];
 
 const burnoutBody = `
-<p>When caregiving leaves you exhausted, it can be hard to work out what to ask for. Start with one part of the day you’d like help with.</p>
-<p>You might notice that you’re putting off calls or struggling to concentrate. This list cannot diagnose burnout. If changes in your mood, sleep or energy concern you, consider talking with a health professional.</p>
+<p>You might notice some of these:</p>
+<ul>
+  <li>You put off returning calls.</li>
+  <li>You struggle to concentrate.</li>
+</ul>
+<p>This list cannot diagnose burnout. If changes in your mood, sleep or energy concern you, consider talking with a health professional. You don’t have to wait for a certain number of signs.</p>
+<p>The CDC study <a href="https://www.cdc.gov/mmwr/volumes/73/wr/mm7334a2.htm">Changes in Health Indicators Among Caregivers</a> looks at U.S. survey data from two periods.</p>
 <h2>When you need urgent help</h2>
 <p><strong>If anyone is in immediate danger, call <a href="tel:911">911</a> in the U.S. For mental health crisis support in the U.S., call or text <a href="tel:988">988</a>.</strong></p>
 <h2>Identify a time you need covered</h2>
 <p>Which part of the week is hardest to cover? If it’s Thursday afternoon, you could ask, “Could you stay with Dad while I go to my appointment?”</p>
 <p>Ask a local caregiver organization about support groups that meet in person or online.</p>
-<p><a href="/handbooks/talking-with-siblings-about-sharing-the-load">See how to ask for help with a conversation between siblings</a>.</p>
-<h2>Further reading</h2>
-<p>The CDC study <a href="https://www.cdc.gov/mmwr/volumes/73/wr/mm7334a2.htm">Changes in Health Indicators Among Caregivers</a> looks at U.S. survey data from two periods.</p>`;
+<p><a href="/handbooks/talking-with-siblings-about-sharing-the-load">See how to ask for help</a>.</p>`;
 
 const dementiaBody = `
 <p>Which part of the day feels most familiar to the person you care for? Describe it to the person who might help. Ask how they’d keep that routine going during a visit.</p>
