@@ -36,9 +36,8 @@ export function ContactTemplate({ brand, location }: BrandTemplateProps) {
         <Container size="lg" padX="lg">
           <section className="max-w-prose space-y-5 rounded-2xl border border-border bg-white p-6 sm:p-8">
             <h1 className="font-display text-3xl font-bold text-text">Find local caregiver support in the U.S.</h1>
-            <p className="leading-relaxed text-text-muted">Visit the Eldercare Locator to look for services near you, or call 1-800-677-1116. Ask which programs serve your ZIP code. It is a public service of the U.S. Administration for Community Living.</p>
+            <p className="leading-relaxed text-text-muted">Call the Eldercare Locator at 1-800-677-1116 to look for services near you. Ask which programs serve your ZIP code. It is a public service of the U.S. Administration for Community Living.</p>
             <div className="flex flex-wrap gap-3">
-              <a href="https://eldercare.acl.gov/home" className="inline-flex min-h-11 items-center rounded-lg bg-[#176447] px-4 font-semibold text-white">Visit the Eldercare Locator</a>
               <a href="tel:+18006771116" className="inline-flex min-h-11 items-center rounded-lg border border-[#176447] px-4 font-semibold text-[#176447]">Call the Eldercare Locator at 1-800-677-1116</a>
             </div>
           </section>

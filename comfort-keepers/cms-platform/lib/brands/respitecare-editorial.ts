@@ -16,11 +16,11 @@ const MEDICARE_GUIDE_BODY = `
 <ul>
   <li><strong>Medicaid.</strong> A state home- and community-based services waiver may include respite. Ask the state Medicaid agency which program covers the needed service, who qualifies, and how to apply.</li>
   <li><strong>VA respite.</strong> The VA offers respite at home, through adult day health care, or through short nursing home stays. Eligibility depends on enrollment, clinical criteria, and local availability. Community care eligibility rules may apply, and there can be a copayment. Ask the Veteran’s VA social worker what is available. See <a href="https://www.va.gov/GERIATRICS/pages/Respite_Care.asp">VA respite care</a>.</li>
-  <li><strong>Local caregiver programs.</strong> Contact your Area Agency on Aging through the <a href="https://eldercare.acl.gov/">Eldercare Locator</a> to ask about local respite programs, eligibility, and waitlists.</li>
+  <li><strong>Local caregiver programs.</strong> Contact your Area Agency on Aging through the Eldercare Locator, at 1-800-677-1116, to ask about local respite programs, eligibility, and waitlists.</li>
 </ul>
 
 <h2>Find a local office</h2>
-<p>For information about a particular program, ask the agency that runs it who qualifies and whether there is a wait. The <a href="https://eldercare.acl.gov/home">Eldercare Locator</a> can help you find a local office.</p>
+<p>For information about a particular program, ask the agency that runs it who qualifies and whether there is a wait. The Eldercare Locator, at 1-800-677-1116, can help you find a local office.</p>
 `.trim();
 
 const SIBLINGS_GUIDE_SLUG = "talking-with-siblings-about-sharing-the-load";

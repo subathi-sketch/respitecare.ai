@@ -203,7 +203,6 @@ export async function RespiteCareHome({ brand }: BrandTemplateProps) {
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a href="tel:+18006771116" className="inline-flex min-h-12 items-center rounded-lg bg-white px-4 py-2 font-bold text-[#104b35] hover:bg-[#e4f5eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call 1-800-677-1116</a>
-              <a href="https://eldercare.acl.gov/home" className="inline-flex min-h-12 items-center rounded-lg border border-white bg-transparent px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Visit Eldercare Locator</a>
             </div>
           </section>
 
