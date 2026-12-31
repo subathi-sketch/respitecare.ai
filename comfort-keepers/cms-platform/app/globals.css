@@ -273,3 +273,8 @@ body {
 .respite-article :is(h2, h3)[id] {
   scroll-margin-top: var(--respite-anchor-offset, 9rem);
 }
+
+/* Room to write answers on a printed guide. */
+@media print {
+  .respite-article .print-notes p { margin-bottom: 5em; }
+}

@@ -184,7 +184,10 @@ export function RespiteCareBlogPost({
             <div className="flex flex-col lg:flex-row gap-2xl items-center">
               
               {/* Left Side: Floating Hero Image Card */}
-              <div className="flex-1 w-full lg:w-1/2">
+              <div className={`flex-1 w-full lg:w-1/2 ${
+                // On phones the dementia guide's first question matters more than the photo.
+                post.slug === "choosing-the-right-respite-care-for-someone-with-dementia" ? "hidden lg:block" : ""
+              }`}>
                 <div className="aspect-[16/10] rounded-3xl overflow-hidden shadow-2xl bg-muted relative border border-slate-100">
                   {post.heroImage?.sourceUrl && (
                     <img 

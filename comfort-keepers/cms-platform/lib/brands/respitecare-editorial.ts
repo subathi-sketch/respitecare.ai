@@ -87,12 +87,16 @@ const dementiaBody = `
 <p>Which part of the day feels most familiar to the person you care for? Describe it to the person who might help. Ask how they’d keep that routine going during a visit.</p>
 <h2>Discuss safety separately</h2>
 <p>Before booking, ask who is responsible for an urgent concern and how the program contacts family. If anyone is in immediate danger, call 911 in the U.S. For a concern about care, ask for the program’s reporting procedure and the person responsible for follow-up.</p>
+<div class="print-notes">
 <h2>Ask about routines and training</h2>
 <p>Could you walk me through how you’d help if my mother felt uneasy late in the day?</p>
 <p>What training have staff completed in dementia care? Can you describe how you would help someone who becomes distressed during a visit?</p>
 <h2>Ask about staffing</h2>
 <p>Can we meet the person who’ll visit?</p>
-<p>Who would come if that person were away?</p>`;
+<p>Who would come if that person were away?</p>
+</div>
+<h2>An everyday example</h2>
+<p>A caregiver might say, “I’m going to help you put on your sweater now, Mrs. Howard. The blue one you like.”</p>`;
 
 const REVIEW_NOTE = "<p><em>General information, not medical or benefits advice. Not yet professionally reviewed.</em></p>";
 
