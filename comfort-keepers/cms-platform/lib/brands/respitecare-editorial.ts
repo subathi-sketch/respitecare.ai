@@ -9,12 +9,12 @@ const MEDICARE_GUIDE_BODY = `
 <p>For someone receiving Medicare hospice care, a short inpatient respite stay may be covered when the hospice team arranges it. Ask the team which arrangements apply to your situation. <a href="/#what-is-respite-care">Read about respite care</a>.</p>
 
 <h2>When Medicare covers respite care</h2>
-<p>The Original Medicare hospice benefit covers a short inpatient respite stay of up to five days at a time when the hospice team arranges it in a Medicare-approved facility. You may owe 5% of the Medicare-approved amount for inpatient respite care. Ask the hospice team where the stay can take place and what you would owe. See <a href="https://www.medicare.gov/coverage/hospice-care">Medicare hospice coverage</a>.</p>
-<p>Original Medicare generally does not pay for routine nonmedical long-term care, including help with everyday activities at home. If you have a Medicare Advantage plan, ask your plan whether it offers a separate respite or caregiver-support benefit and check the current Evidence of Coverage. See <a href="https://www.medicare.gov/coverage/long-term-care">Medicare long-term care coverage</a>.</p>
+<p>The Original Medicare hospice benefit covers a short inpatient respite stay of up to five days at a time when the hospice team arranges it in a Medicare-approved facility. You may owe 5% of the Medicare-approved amount for inpatient respite care. Ask the hospice team where the stay can take place and what you would owe.</p>
+<p>Original Medicare generally does not pay for routine nonmedical long-term care, including help with everyday activities at home. If you have a Medicare Advantage plan, ask your plan whether it offers a separate respite or caregiver-support benefit and check the current Evidence of Coverage.</p>
 
 <h2>Other public programs</h2>
 <ul>
-  <li><strong>Medicaid.</strong> A state home- and community-based services waiver may include respite. Ask the state Medicaid agency which program covers the needed service, who qualifies, and how to apply. See <a href="https://www.medicaid.gov/medicaid/home-community-based-services/home-community-based-services-authorities/home-community-based-services-1915c">Medicaid’s home- and community-based services waiver overview</a>.</li>
+  <li><strong>Medicaid.</strong> A state home- and community-based services waiver may include respite. Ask the state Medicaid agency which program covers the needed service, who qualifies, and how to apply.</li>
   <li><strong>VA respite.</strong> The VA offers respite at home, through adult day health care, or through short nursing home stays. Eligibility depends on enrollment, clinical criteria, and local availability. Community care eligibility rules may apply, and there can be a copayment. Ask the Veteran’s VA social worker what is available. See <a href="https://www.va.gov/GERIATRICS/pages/Respite_Care.asp">VA respite care</a>.</li>
   <li><strong>Local caregiver programs.</strong> Contact your Area Agency on Aging through the <a href="https://eldercare.acl.gov/">Eldercare Locator</a> to ask about local respite programs, eligibility, and waitlists.</li>
 </ul>
